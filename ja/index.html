@@ -18,8 +18,8 @@
   <link rel="icon" href="../img/app-icon.png">
   <link rel="apple-touch-icon" href="../img/app-icon.png">
   <link rel="stylesheet" href="../site.css?v=20261115c">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecExport", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "description": "会議や講義を録る iPhone アプリ。録音を止めると、ファイルはもう自分の Google ドライブ、Dropbox、OneDrive に入っています。", "inLanguage": "ja", "url": "https://tkys.github.io/recexport-site/ja/", "downloadUrl": "https://apps.apple.com/app/id6761234228", "sameAs": "https://apps.apple.com/app/id6761234228", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "tkys", "url": "https://github.com/tkys"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "録音が RecExport のサーバーに保存されることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。録音は iPhone から、あなたが選んだ保存先へ直接送られます。"}}, {"@type": "Question", "name": "録音中に iPhone をロックしたら、止まってしまいますか？", "acceptedAnswer": {"@type": "Answer", "text": "止まりません。ロックしてポケットに入れて大丈夫です。"}}, {"@type": "Question", "name": "電波がない場所でも録音できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。録音は iPhone に保存され、つながったときに自動でアップロードされます。"}}, {"@type": "Question", "name": "保存するフォルダは選べますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。保存先ごとに、設定で選べます。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecExport", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "description": "会議や講義を録る iPhone アプリ。録音を止めると、ファイルはもう自分の Google ドライブ、Dropbox、OneDrive に入っています。", "inLanguage": "ja", "url": "https://tkys.github.io/recexport-site/ja/", "downloadUrl": "https://apps.apple.com/app/id6761234228", "sameAs": "https://apps.apple.com/app/id6761234228", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "tkys", "url": "https://github.com/tkys"}, "softwareVersion": "1.8.7"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ja", "mainEntity": [{"@type": "Question", "name": "録音が RecExport のサーバーに保存されることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。録音は iPhone から、あなたが選んだ保存先へ直接送られます。"}}, {"@type": "Question", "name": "録音中に iPhone をロックしたら、止まってしまいますか？", "acceptedAnswer": {"@type": "Answer", "text": "止まりません。ロックしてポケットに入れて大丈夫です。"}}, {"@type": "Question", "name": "電波がない場所でも録音できますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。録音は iPhone に保存され、つながったときに自動でアップロードされます。"}}, {"@type": "Question", "name": "保存するフォルダは選べますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Google ドライブは、ドライブにあるフォルダから選べます。ほかの保存先は、設定で保存先ごとに決められます。"}}, {"@type": "Question", "name": "Bluetooth などの外付けマイクで録音できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。設定の「マイク」で外付けマイクを選べます。ふだんは iPhone のマイクのままなので、勝手に切り替わることはありません。"}}, {"@type": "Question", "name": "NAS や Tailscale の Taildrive に保存できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Synology や Nextcloud、Tailscale の Taildrive など、WebDAV のアドレスを貼り付けるだけで保存できます。S3 互換のストレージにも対応しています。"}}]}</script>
 </head>
 <body>
   <div class="nav-wrap">
@@ -203,9 +203,9 @@
         <h2 id="where-title"><span>録音は、</span><span>あなたのクラウドに直接。</span></h2>
         <p class="where__lead">RecExport のサーバーには置きません。アカウント登録もいりません。</p>
         <dl class="figures">
-          <div><dt>件の録音が、もうクラウドに</dt><dd class="figure">6,000+</dd></div>
-          <div><dt>時間ぶんの会議や講義</dt><dd class="figure">1,900+</dd></div>
-          <div><dt>か国の人が使っています</dt><dd class="figure">60+</dd></div>
+          <div><dt>件の録音が、もうクラウドに</dt><dd class="figure">8,000+</dd></div>
+          <div><dt>時間ぶんの会議や講義</dt><dd class="figure">2,900+</dd></div>
+          <div><dt>か国の人が使っています</dt><dd class="figure">65+</dd></div>
         </dl>
         <div class="where__grid">
           <table class="facts">
@@ -214,13 +214,13 @@
               <tr><th scope="col">保存先</th><th scope="col">サインインに使うもの</th><th scope="col" class="num">保存件数</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Google ドライブ</th><td>Google アカウント</td><td class="num">4,000+</td></tr>
-              <tr><th scope="row">Dropbox</th><td>Dropbox アカウント</td><td class="num">600+</td></tr>
-              <tr><th scope="row">OneDrive</th><td>Microsoft アカウント</td><td class="num">500+</td></tr>
-              <tr><th scope="row">NAS・自分のサーバー</th><td>WebDAV または S3</td><td class="num">300+</td></tr>
+              <tr><th scope="row">Google ドライブ</th><td>Google アカウント</td><td class="num">6,000+</td></tr>
+              <tr><th scope="row">Dropbox</th><td>Dropbox アカウント</td><td class="num">800+</td></tr>
+              <tr><th scope="row">OneDrive</th><td>Microsoft アカウント</td><td class="num">600+</td></tr>
+              <tr><th scope="row">NAS・自分のサーバー</th><td>WebDAV または S3</td><td class="num">500+</td></tr>
             </tbody>
             <tfoot>
-              <tr><td colspan="3">2026年11月時点のおおよその数です。保存先ごとの内訳は、匿名の利用集計での比率から出しています。</td></tr>
+              <tr><td colspan="3">2026年12月時点のおおよその数です。保存先ごとの内訳は、匿名の利用集計での比率から出しています。</td></tr>
             </tfoot>
           </table>
           <dl class="needs">
@@ -250,7 +250,15 @@
           </details>
           <details>
             <summary>保存するフォルダは選べますか？</summary>
-            <p>はい。保存先ごとに、設定で選べます。</p>
+            <p>はい。Google ドライブは、ドライブにあるフォルダから選べます。ほかの保存先は、設定で保存先ごとに決められます。</p>
+          </details>
+          <details>
+            <summary>Bluetooth などの外付けマイクで録音できますか？</summary>
+            <p>はい。設定の「マイク」で外付けマイクを選べます。ふだんは iPhone のマイクのままなので、勝手に切り替わることはありません。</p>
+          </details>
+          <details>
+            <summary>NAS や Tailscale の Taildrive に保存できますか？</summary>
+            <p>はい。Synology や Nextcloud、Tailscale の Taildrive など、WebDAV のアドレスを貼り付けるだけで保存できます。S3 互換のストレージにも対応しています。</p>
           </details>
         </div>
       </div>
@@ -279,6 +287,7 @@
 
   <script src="../freshdates.js?v=20261115c" defer></script>
   <script src="../rotor.js?v=20261115c" defer></script>
+  <script src="../lang.js?v=20261214" defer></script>
   <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script>

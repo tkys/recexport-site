@@ -18,8 +18,8 @@
   <link rel="icon" href="../img/app-icon.png">
   <link rel="apple-touch-icon" href="../img/app-icon.png">
   <link rel="stylesheet" href="../site.css?v=20261115c">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecExport", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "description": "Eine iPhone-App für Meetings und Vorlesungen. Wenn du die Aufnahme stoppst, liegt die Datei schon in deinem Google Drive, Dropbox oder OneDrive.", "inLanguage": "de", "url": "https://tkys.github.io/recexport-site/de/", "downloadUrl": "https://apps.apple.com/app/id6761234228", "sameAs": "https://apps.apple.com/app/id6761234228", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "tkys", "url": "https://github.com/tkys"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Werden meine Aufnahmen auf Servern von RecExport gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Dateien gehen direkt vom iPhone an den Speicherort, den du gewählt hast."}}, {"@type": "Question", "name": "Stoppt die Aufnahme, wenn ich das iPhone sperre?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Sperr es und steck es in die Tasche."}}, {"@type": "Question", "name": "Kann ich ohne Empfang aufnehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Aufnahme bleibt auf dem iPhone und wird hochgeladen, sobald du wieder online bist."}}, {"@type": "Question", "name": "Kann ich den Ordner wählen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, für jeden Speicherort einzeln in den Einstellungen."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecExport", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "description": "Eine iPhone-App für Meetings und Vorlesungen. Wenn du die Aufnahme stoppst, liegt die Datei schon in deinem Google Drive, Dropbox oder OneDrive.", "inLanguage": "de", "url": "https://tkys.github.io/recexport-site/de/", "downloadUrl": "https://apps.apple.com/app/id6761234228", "sameAs": "https://apps.apple.com/app/id6761234228", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "tkys", "url": "https://github.com/tkys"}, "softwareVersion": "1.8.7"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Werden meine Aufnahmen auf Servern von RecExport gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Dateien gehen direkt vom iPhone an den Speicherort, den du gewählt hast."}}, {"@type": "Question", "name": "Stoppt die Aufnahme, wenn ich das iPhone sperre?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Sperr es und steck es in die Tasche."}}, {"@type": "Question", "name": "Kann ich ohne Empfang aufnehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Aufnahme bleibt auf dem iPhone und wird hochgeladen, sobald du wieder online bist."}}, {"@type": "Question", "name": "Kann ich den Ordner wählen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Bei Google Drive wählst du einen vorhandenen Ordner. Für andere Speicherorte legst du ihn in den Einstellungen fest."}}, {"@type": "Question", "name": "Kann ich ein Bluetooth- oder externes Mikrofon nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Wähle in den Einstellungen unter Mikrofon das externe Mikrofon. Standard bleibt das iPhone-Mikrofon, es wechselt also nichts von selbst."}}, {"@type": "Question", "name": "Kann ich auf mein NAS oder Tailscale Taildrive speichern?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Füge eine WebDAV-Adresse ein, etwa von Synology, Nextcloud oder Tailscale Taildrive, oder nutze S3-kompatiblen Speicher."}}]}</script>
 </head>
 <body>
   <div class="nav-wrap">
@@ -203,9 +203,9 @@
         <h2 id="where-title"><span>Deine Cloud,</span><span>nicht unsere.</span></h2>
         <p class="where__lead">Wir speichern deine Aufnahmen nicht, und ein Konto bei uns brauchst du auch nicht.</p>
         <dl class="figures">
-          <div><dt>Aufnahmen sind schon in der Cloud</dt><dd class="figure">6,000+</dd></div>
-          <div><dt>Stunden Meetings und Vorlesungen</dt><dd class="figure">1,900+</dd></div>
-          <div><dt>Länder, in denen es genutzt wird</dt><dd class="figure">60+</dd></div>
+          <div><dt>Aufnahmen sind schon in der Cloud</dt><dd class="figure">8,000+</dd></div>
+          <div><dt>Stunden Meetings und Vorlesungen</dt><dd class="figure">2,900+</dd></div>
+          <div><dt>Länder, in denen es genutzt wird</dt><dd class="figure">65+</dd></div>
         </dl>
         <div class="where__grid">
           <table class="facts">
@@ -214,13 +214,13 @@
               <tr><th scope="col">Speicherort</th><th scope="col">Anmeldung mit</th><th scope="col" class="num">Gespeichert</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Google Drive</th><td>Google-Konto</td><td class="num">4,000+</td></tr>
-              <tr><th scope="row">Dropbox</th><td>Dropbox-Konto</td><td class="num">600+</td></tr>
-              <tr><th scope="row">OneDrive</th><td>Microsoft-Konto</td><td class="num">500+</td></tr>
-              <tr><th scope="row">NAS oder eigener Server</th><td>WebDAV oder S3</td><td class="num">300+</td></tr>
+              <tr><th scope="row">Google Drive</th><td>Google-Konto</td><td class="num">6,000+</td></tr>
+              <tr><th scope="row">Dropbox</th><td>Dropbox-Konto</td><td class="num">800+</td></tr>
+              <tr><th scope="row">OneDrive</th><td>Microsoft-Konto</td><td class="num">600+</td></tr>
+              <tr><th scope="row">NAS oder eigener Server</th><td>WebDAV oder S3</td><td class="num">500+</td></tr>
             </tbody>
             <tfoot>
-              <tr><td colspan="3">Ungefähre Zahlen, Stand November 2026. Die Aufteilung folgt den gewählten Speicherorten in anonymen Nutzungszahlen.</td></tr>
+              <tr><td colspan="3">Ungefähre Zahlen, Stand Dezember 2026. Die Aufteilung folgt den gewählten Speicherorten in anonymen Nutzungszahlen.</td></tr>
             </tfoot>
           </table>
           <dl class="needs">
@@ -250,7 +250,15 @@
           </details>
           <details>
             <summary>Kann ich den Ordner wählen?</summary>
-            <p>Ja, für jeden Speicherort einzeln in den Einstellungen.</p>
+            <p>Ja. Bei Google Drive wählst du einen vorhandenen Ordner. Für andere Speicherorte legst du ihn in den Einstellungen fest.</p>
+          </details>
+          <details>
+            <summary>Kann ich ein Bluetooth- oder externes Mikrofon nutzen?</summary>
+            <p>Ja. Wähle in den Einstellungen unter Mikrofon das externe Mikrofon. Standard bleibt das iPhone-Mikrofon, es wechselt also nichts von selbst.</p>
+          </details>
+          <details>
+            <summary>Kann ich auf mein NAS oder Tailscale Taildrive speichern?</summary>
+            <p>Ja. Füge eine WebDAV-Adresse ein, etwa von Synology, Nextcloud oder Tailscale Taildrive, oder nutze S3-kompatiblen Speicher.</p>
           </details>
         </div>
       </div>
@@ -279,6 +287,7 @@
 
   <script src="../freshdates.js?v=20261115c" defer></script>
   <script src="../rotor.js?v=20261115c" defer></script>
+  <script src="../lang.js?v=20261214" defer></script>
   <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script>

@@ -1,0 +1,46 @@
+# RecExport
+
+> RecExport is an iPhone voice recorder for meetings and lectures. When you stop recording, the file is already saved in your own cloud storage — Google Drive, Dropbox, OneDrive, a NAS or your own server (WebDAV, including Tailscale Taildrive, or S3-compatible storage). There is no RecExport account and recordings never pass through RecExport's servers.
+
+- App Store: https://apps.apple.com/app/id6761234228
+- Price: free to download
+- Requires: iPhone with iOS 17 or later
+- Current version: 1.8.7 (December 2026)
+- App languages: English, Japanese, Korean
+- Made by an independent developer in Japan
+
+## What it does
+
+- Record, stop, and the recording uploads automatically to the destinations you connected. You can save to more than one at once (for example Google Drive and a home NAS).
+- Works offline: recordings stay on the iPhone and upload once you are back online. An optional "Wi-Fi only" setting is available.
+- Keeps recording with the iPhone locked, and can be stopped from the Lock Screen. Start from Control Center, the Action Button or Siri.
+- Calendar reminders: it can remind you to record when a meeting starts and name the file after the event.
+- File names include the start time to the second, for example `2026-12-14_093755_Weekly sync.m4a`.
+- Google Drive: pick any existing folder. Other destinations: set a folder in Settings.
+- Meeting mode reduces background noise. External and Bluetooth microphones can be selected in Settings; the iPhone microphone stays the default.
+- Optional Markdown file next to each recording (date, time, duration, file name) for use with your own AI or transcription tools.
+- Optional notifications to tools such as Slack or Telegram when a recording is saved.
+- Auto-cleanup can remove recordings from the iPhone after they are safely in the cloud.
+- Import existing audio files from the Files app.
+
+## Privacy
+
+- No account with RecExport. Files go directly from the iPhone to the storage you chose.
+- Anonymous usage counts only; no recordings, file names, folder names or calendar titles are collected.
+- Privacy policy: https://tkys.github.io/recexport-site/privacy.html
+
+## Usage (rounded down, December 2026)
+
+- 8,000+ recordings saved to people's clouds
+- 2,900+ hours recorded
+- Used in 65+ countries
+
+## Pages
+
+- English: https://tkys.github.io/recexport-site/
+- 日本語: https://tkys.github.io/recexport-site/ja/
+- 한국어: https://tkys.github.io/recexport-site/ko/
+- 繁體中文: https://tkys.github.io/recexport-site/zh-hant/
+- Deutsch: https://tkys.github.io/recexport-site/de/
+- Português (Brasil): https://tkys.github.io/recexport-site/pt-br/
+- Support: https://tkys.github.io/recexport-site/support.html
