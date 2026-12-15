@@ -17,6 +17,7 @@
 - Calendar reminders: it can remind you to record when a meeting starts and name the file after the event.
 - File names include the start time to the second, for example `2026-12-14_093755_Weekly sync.m4a`.
 - Google Drive: pick any existing folder. Other destinations: set a folder in Settings.
+- NAS / WebDAV: http:// and HTTPS with a publicly trusted certificate (for example Let’s Encrypt, built into Synology DSM) work. HTTPS with a self-signed certificate is not supported yet.
 - Meeting mode reduces background noise. External and Bluetooth microphones can be selected in Settings; the iPhone microphone stays the default.
 - Optional Markdown file next to each recording (date, time, duration, file name) for use with your own AI or transcription tools.
 - Optional notifications to tools such as Slack or Telegram when a recording is saved.
@@ -32,7 +33,7 @@
 ## Usage (rounded down, December 2026)
 
 - 8,000+ recordings saved to people's clouds
-- 2,900+ hours recorded
+- 3,000+ hours recorded
 - Used in 65+ countries
 
 ## Pages
