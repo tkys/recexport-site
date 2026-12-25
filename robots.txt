@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tkys.github.io/recexport-site/sitemap.xml
+Sitemap: https://recexport.com/sitemap.xml
