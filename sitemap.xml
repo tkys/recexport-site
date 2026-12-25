@@ -61,6 +61,126 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/"/>
   </url>
   <url>
+    <loc>https://recexport.com/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/features.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/features.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/ja/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/features.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/features.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/ko/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/features.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/features.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/de/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/features.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/features.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/pt-br/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/features.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/features.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/zh-hant/features.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/features.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/features.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/features.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/features.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/features.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/features.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/nas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/nas.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/ja/nas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/nas.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/ko/nas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/nas.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/de/nas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/nas.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/pt-br/nas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/nas.html"/>
+  </url>
+  <url>
+    <loc>https://recexport.com/zh-hant/nas.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://recexport.com/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://recexport.com/ja/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://recexport.com/ko/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://recexport.com/de/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://recexport.com/pt-br/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://recexport.com/zh-hant/nas.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://recexport.com/nas.html"/>
+  </url>
+  <url>
     <loc>https://recexport.com/privacy.html</loc>
   </url>
   <url>

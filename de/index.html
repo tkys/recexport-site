@@ -1,299 +1,547 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RecExport für iPhone: Aufnahmen landen direkt in deiner Cloud</title>
-  <meta name="description" content="Eine iPhone-App für Meetings und Vorlesungen. Wenn du die Aufnahme stoppst, liegt die Datei schon in deinem Google Drive, Dropbox oder OneDrive.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="alternate" hreflang="en" href="../">
-  <link rel="alternate" hreflang="ja" href="../ja/">
-  <link rel="alternate" hreflang="ko" href="../ko/">
-  <link rel="alternate" hreflang="zh-Hant" href="../zh-hant/">
-  <link rel="alternate" hreflang="de" href="../de/">
-  <link rel="alternate" hreflang="pt-BR" href="../pt-br/">
-  <link rel="alternate" hreflang="x-default" href="../">
-  <link rel="icon" href="../img/app-icon.png">
-  <link rel="apple-touch-icon" href="../img/app-icon.png">
-  <link rel="stylesheet" href="../site.css?v=20261115c">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecExport", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "description": "Eine iPhone-App für Meetings und Vorlesungen. Wenn du die Aufnahme stoppst, liegt die Datei schon in deinem Google Drive, Dropbox oder OneDrive.", "inLanguage": "de", "url": "https://recexport.com/de/", "downloadUrl": "https://apps.apple.com/app/id6761234228", "sameAs": "https://apps.apple.com/app/id6761234228", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "tkys", "url": "https://github.com/tkys"}, "softwareVersion": "1.8.7"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "de", "mainEntity": [{"@type": "Question", "name": "Werden meine Aufnahmen auf Servern von RecExport gespeichert?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Die Dateien gehen direkt vom iPhone an den Speicherort, den du gewählt hast."}}, {"@type": "Question", "name": "Stoppt die Aufnahme, wenn ich das iPhone sperre?", "acceptedAnswer": {"@type": "Answer", "text": "Nein. Sperr es und steck es in die Tasche."}}, {"@type": "Question", "name": "Kann ich ohne Empfang aufnehmen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Die Aufnahme bleibt auf dem iPhone und wird hochgeladen, sobald du wieder online bist."}}, {"@type": "Question", "name": "Kann ich den Ordner wählen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Bei Google Drive wählst du einen vorhandenen Ordner. Für andere Speicherorte legst du ihn in den Einstellungen fest."}}, {"@type": "Question", "name": "Kann ich ein Bluetooth- oder externes Mikrofon nutzen?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Wähle in den Einstellungen unter Mikrofon das externe Mikrofon. Standard bleibt das iPhone-Mikrofon, es wechselt also nichts von selbst."}}, {"@type": "Question", "name": "Kann ich auf mein NAS oder Tailscale Taildrive speichern?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Füge eine WebDAV-Adresse ein, etwa von Synology, Nextcloud oder Tailscale Taildrive, oder nutze S3-kompatiblen Speicher. HTTPS mit selbstsigniertem Zertifikat wird noch nicht unterstützt. Nutze ein Let’s-Encrypt-Zertifikat (in Synology DSM integriert), Taildrive oder http:// im Heimnetz."}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RecExport — Aufnahmen direkt in deine Cloud</title>
+<meta name="description" content="Diktiergerät-App fürs iPhone für Meetings und Vorlesungen. Aufnahme stoppen – sie ist in deinem Google Drive, Dropbox, OneDrive oder NAS gesichert.">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="ko" href="../ko/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="pt-BR" href="../pt-br/">
+<link rel="alternate" hreflang="x-default" href="../">
+<link rel="icon" href="../img/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#D8EBFA; --sky-2:#EAF4FC; --paper:#FFFFFF;
+  --navy:#14284B; --blue:#1F6FD1; --ink:#22304A; --muted:#5A6A82;
+  --yellow:#F6B93B; --green:#34C759; --line:#14284B;
+  --r:22px;
+  font-family:"Noto Sans",system-ui,sans-serif;
+  color:var(--ink); background:var(--sky);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:72rem;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.display{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;letter-spacing:.01em;line-height:1.12;margin:0;word-break:auto-phrase;text-wrap:balance}
+.display .l1{color:var(--navy);display:block}
+.display .l2{color:var(--blue);display:block}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none;font-size:1.05rem}
+.brand img{width:32px;height:32px;border-radius:8px}
+.badge img{height:40px;display:block}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,6vw,72px) 0}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.6rem)}
+.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink);margin:1.4rem 0 1.8rem;max-width:30em}
+.lead b{color:var(--navy)}
+.nw{white-space:nowrap}
+.hero .badge img{height:52px}
+.stage{position:relative}
+.stage .ill{width:100%;display:block;border-radius:0 0 var(--r) var(--r)}
+.saved{position:absolute;left:4%;right:12%;top:-6%;background:var(--navy);color:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 14px 30px rgba(20,40,75,.22);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.check{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;grid-row:span 2}
+.check svg{width:16px;height:16px}
+.saved .t{font-weight:700;font-size:1.05rem;line-height:1.3}
+.saved .s{font-size:.85rem;opacity:.8;line-height:1.3}
+.ups{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.up{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:999px;padding:6px 8px 6px 10px;font-size:.82rem;font-weight:700}
+.up.pill{background:#fff;color:var(--navy);font-size:.82rem;font-weight:700;padding:6px 8px 6px 10px}
+.up img{width:20px;height:20px;object-fit:contain}
+.up i{width:18px;height:18px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.up i svg{width:10px;height:10px}
+.pill{font-size:.78rem;font-weight:500;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px 4px 8px;display:inline-flex;align-items:center;gap:6px}
+.pill i{width:14px;height:14px;border-radius:50%;background:var(--green);display:inline-grid;place-items:center}
+.pill i svg{width:8px;height:8px}
+
+/* compare */
+.compare{background:var(--sky)}
+.compare .wrap{padding-block:clamp(56px,8vw,104px)}
+.compare h2{font-size:clamp(2.2rem,5vw,3.6rem);text-align:center}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,3vw,32px);align-items:stretch;max-width:46rem;margin:clamp(28px,5vw,48px) auto 0}
+.card{background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r);padding:20px 22px 22px;box-shadow:0 6px 0 var(--line)}
+.card h3{margin:0 0 12px;font-size:.92rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:10px;font-size:1.02rem;color:var(--ink);position:relative}
+.steps li:nth-child(-n+2)::after{display:none}
+.steps li:nth-child(-n+2){font-weight:700;color:var(--navy)}
+.steps li::after{content:"";position:absolute;left:-3px;top:50%;width:28px;height:2.5px;border-radius:2px;background:#E0473E;rotate:-45deg}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #B7C2D4;display:grid;place-items:center;font-size:.75rem;color:#7E8AA0;text-decoration:none}
+.arrow{align-self:center;width:0;height:0;border-left:16px solid var(--navy);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.big{display:grid;gap:12px;align-content:start}
+.card.rx{display:flex;flex-direction:column}
+.card.rx .auto{margin-top:auto}
+.big div{display:flex;align-items:center;gap:12px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(1.6rem,3.4vw,2.1rem);color:var(--navy)}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid #E0473E;display:grid;place-items:center;flex:none}
+.dot span{width:26px;height:26px;border-radius:50%;background:#E0473E}
+.dot.stop{border-color:var(--navy);border-radius:12px}
+.dot.stop span{width:16px;height:16px;border-radius:3px;background:var(--navy)}
+.auto{margin-top:6px;padding-top:12px;border-top:1.5px dashed #C9D6E8;font-weight:700;color:var(--blue)}
+.compare .ill{display:block;width:min(360px,80%);margin:clamp(32px,5vw,56px) auto 0}
+.note{text-align:center;color:var(--muted);font-size:.95rem;margin:18px auto 0;max-width:34em}
+
+footer{padding-block:28px;color:var(--muted);font-size:.8rem;text-align:center}
+
+@media (max-width:52rem){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{margin-top:48px}
+  .cmp{grid-template-columns:1fr}
+  .arrow{justify-self:center;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--navy);border-bottom:0}
+}
+
+/* ---- interaction layer (Paco-style craft) ---- */
+:root{--spring:cubic-bezier(.3,1.4,.5,1);--out:cubic-bezier(.2,.9,.3,1)}
+.badge{display:inline-block;border-radius:10px;transition:scale .2s var(--spring)}
+.badge:active{scale:.97}
+@media (hover:hover){.badge:hover{scale:1.03}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:10px}
+
+/* recording island that "stops" and turns into the saved card */
+.island{position:absolute;left:50%;top:-4%;translate:-50% 0;background:#0B0F19;color:#fff;border-radius:999px;padding:8px 14px 8px 10px;display:flex;align-items:center;gap:10px;font:600 .9rem/1 "Noto Sans",system-ui;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:2}
+.island .rec{width:10px;height:10px;border-radius:50%;background:#FF453A}
+.island .wave{display:flex;gap:2px;align-items:center;height:14px}
+.island .wave i{width:3px;border-radius:2px;background:#FF8A80;height:40%}
+.island time{font-variant-numeric:tabular-nums;min-width:3.6em}
+.saved{z-index:3}
+.pill{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  [data-scene] .island{animation:island 7s var(--out) infinite}
+  [data-scene] .island .wave i{animation:wave .9s ease-in-out infinite;animation-delay:calc(var(--order) * -0.18s)}
+  [data-scene] .saved{animation:saved 7s var(--out) infinite}
+  [data-scene] .pill{animation:pill 7s var(--spring) infinite;animation-delay:calc(var(--order) * 0.12s)}
+  [data-scene] .check{animation:check 7s var(--spring) infinite}
+  [data-scene]:not([data-playing]) *{animation-play-state:paused!important}
+}
+@keyframes wave{0%,100%{height:30%}50%{height:100%}}
+@keyframes island{0%,38%{opacity:1;scale:1}44%{scale:.92}50%,96%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+@keyframes saved{0%,44%{opacity:0;translate:0 14px;scale:.96}54%,92%{opacity:1;translate:0 0;scale:1}98%,100%{opacity:0;translate:0 -6px}}
+@keyframes check{0%,50%{scale:0}58%,92%{scale:1}100%{scale:1}}
+@keyframes pill{0%,58%{opacity:0;translate:0 6px}66%,92%{opacity:1;translate:0 0}100%{opacity:0}}
+
+/* compare: strike the six steps one by one when seen */
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .steps li::after{scale:0 1;transition:scale .25s var(--out);transition-delay:calc(var(--order) * 160ms + 200ms)}
+  [data-revealed] .steps li::after{scale:1 1}
+  .card.rx{opacity:.0;translate:0 12px;scale:.98;transition:opacity .4s var(--out),translate .5s var(--spring),scale .5s var(--spring);transition-delay:1.3s}
+  [data-revealed] .card.rx{opacity:1;translate:0 0;scale:1}
+}
+@media (prefers-reduced-motion:reduce){.island{display:none}}
+.handoff{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.copy{font:inherit;font-weight:700;color:var(--blue);background:#fff;border:1.5px solid #BFD6EE;border-radius:999px;padding:5px 12px;cursor:pointer;transition:scale .2s var(--spring),background-color .15s}
+.copy:active{scale:.97}
+@media (hover:hover){.copy:hover{background:#F3F8FE}}
+.copy[data-done]{color:#1E8E3E;border-color:#BFE5C8}
+
+/* ---- sections ---- */
+.sec .wrap{padding-block:clamp(56px,8vw,104px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--blue);margin:0 0 10px}
+.eyebrow::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E") center/100% no-repeat}
+.sec h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.sub{color:var(--muted);margin:12px 0 0;font-size:1.02rem;max-width:34em}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:end}
+.split .ill{width:100%;display:block;max-width:440px;justify-self:end}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.tile{background:var(--paper);border-radius:var(--r);padding:16px 16px 20px;display:flex;flex-direction:column;gap:6px;transition:translate .25s var(--out),box-shadow .25s}
+@media (hover:hover){.tile:hover{translate:0 -3px;box-shadow:0 10px 24px rgba(20,40,75,.10)}}
+.frag{background:var(--sky-2);border-radius:14px;height:150px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden;position:relative}
+.tile h3{margin:0;font-size:1.05rem;color:var(--navy)}
+.tile p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.6}
+.tile .new{align-self:flex-start;font-size:.7rem;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px}
+/* fragments */
+.notif{background:#fff;border-radius:14px;padding:10px 12px;width:86%;box-shadow:0 4px 12px rgba(20,40,75,.08);display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"i t e" "i s s";gap:2px 10px;font-size:.78rem;align-items:center}
+.notif img{grid-area:i;width:28px;height:28px;border-radius:7px}
+.notif b{grid-area:t;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .notif small{grid-area:s;color:var(--muted)} .notif em{grid-area:e;font-style:normal;color:var(--muted);font-size:.7rem}
+.fname{font:600 .82rem/1.5 ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.fname b{color:var(--navy)}
+.seg{display:flex;background:#fff;border-radius:10px;padding:3px;gap:2px;font-size:.78rem;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.seg span{padding:6px 10px;border-radius:8px;color:var(--muted)} .seg .on{background:var(--navy);color:#fff;font-weight:700}
+.frag.lockf{place-items:start center;background:linear-gradient(135deg,#F6C9A0,#B9A6E6)}
+.ptop{width:90%;height:170px;margin-top:16px;background:linear-gradient(160deg,#F3B98E,#A493DD);border:3px solid var(--line);border-bottom:0;border-radius:30px 30px 0 0;box-shadow:inset 0 0 0 3px #fff;padding:10px 10px;display:grid;justify-items:center;align-content:start;gap:12px}
+.ptop .isl{width:70px;height:18px;border-radius:999px;background:#0B0F19}
+.ptop .notif{width:100%;grid-template-areas:"i t e" "i s s";background:rgba(255,255,255,.92);border-radius:16px;padding:9px 11px}
+.ptop .notif small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store{width:84%;display:grid;gap:8px}
+.store .lbl{font-size:.75rem;font-weight:700;color:var(--navy)}
+.store .bar{display:flex;height:16px;border-radius:5px;background:#fff;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.store .rc{background:#E0473E}
+.store .ot{width:22%;background:#B7C2D4}
+.store .lg{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted)}
+.store .lg i{width:9px;height:9px;border-radius:3px;background:#E0473E}
+.store .rc{width:66%}
+@media (prefers-reduced-motion:no-preference){[data-revealed] .store .rc{animation:free 5s var(--out) infinite}}
+@keyframes free{0%,30%{width:66%}50%,85%{width:6%}100%{width:66%}}
+.memo2{display:flex;align-items:center;gap:18px}
+.pile{position:relative;width:70px;height:82px}
+.pile i{position:absolute;left:calc(var(--k)*3px);top:calc(var(--k)*-4px + 18px);width:60px;height:46px;background:#fff;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;color:#E0473E;rotate:calc((var(--k) - 2)*4deg)}
+.pile i svg{width:30px;height:15px}
+.arw{width:34px;height:3px;background:var(--blue);position:relative}
+.arw::after{content:"";position:absolute;right:-3px;top:50%;translate:0 -50%;border:7px solid transparent;border-left:10px solid var(--blue);border-right:0}
+.tgt{position:relative;width:64px;height:64px;background:#fff;border-radius:16px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.tgt img{width:38px;height:38px}
+.tgt i{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.tgt i svg{width:12px;height:12px}
+.places{list-style:none;margin:clamp(20px,3vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:30rem}
+.places li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 14px;font-weight:700;color:var(--navy)}
+.places svg{width:22px;height:22px;color:var(--blue);flex:none}
+.segf{width:84%;background:#fff;border-radius:14px;padding:12px;display:grid;gap:10px;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.segf .rl{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--navy)}
+.segf .rl i{width:8px;height:8px;border-radius:50%;background:#FF3B30}
+.segf .rl b{font-variant-numeric:tabular-nums}
+.blk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.blk i{height:34px;border-radius:7px;background:var(--blue);display:grid;place-items:center}
+.blk i svg{width:20px;height:15px}
+.blk i.go{background:repeating-linear-gradient(-45deg,rgba(31,111,209,.55) 0 3px,rgba(31,111,209,.22) 3px 9px);background-size:12.7px 12.7px}
+@media (prefers-reduced-motion:no-preference){.blk i.go{animation:stripe 1.2s linear infinite}}
+@keyframes stripe{to{background-position:12.7px 0}}
+.parts{display:flex;gap:4px;align-items:flex-end}
+.parts i{width:26px;height:34px;border-radius:6px;background:#fff;border:1.5px solid #BFD6EE;display:grid;place-items:center;color:var(--green)}
+.parts i svg{width:12px;height:12px}
+.parts i.rec{border-color:#FF8A80;background:#FFF1F0}
+.space{text-align:center}
+.space b{display:block;font:800 1.9rem/1 "M PLUS Rounded 1c",sans-serif;color:var(--navy)}
+.space small{color:var(--muted);font-size:.75rem}
+.cloudok{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;font-size:.85rem;font-weight:700;color:var(--navy);box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.cloudok i{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.cloudok i svg{width:12px;height:12px}
+.wave2{display:flex;gap:3px;align-items:center;height:36px}
+.wave2 i{width:4px;border-radius:2px;background:var(--blue);opacity:.7}
+@media (prefers-reduced-motion:no-preference){.wave2 i{animation:wave 1.1s ease-in-out infinite;animation-delay:calc(var(--order) * -0.13s)}}
+
+/* AI */
+.chat{display:grid;gap:12px;max-width:26rem;margin-top:clamp(24px,4vw,40px)}
+.agent{background:#fff;border:2.5px solid var(--line);border-radius:var(--r);box-shadow:0 6px 0 var(--line);padding:18px}
+.tool{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);font-weight:500}
+.tool svg{width:16px;height:13px;color:var(--blue);flex:none}
+.ans{display:grid;gap:6px}
+.who{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:var(--navy)}
+.who img{width:18px;height:18px}
+.aiwho{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(24px,4vw,40px)}
+.aiwho .chat{max-width:none;margin:0}
+.people{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.people li{display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--r);padding:10px 16px 10px 10px}
+.face{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--line);flex:none}
+.pair{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);flex-wrap:wrap}
+.pair img{width:22px;height:22px;object-fit:contain}
+.pair b{color:var(--blue)}
+.pair.local{display:inline-flex;background:#fff;border-radius:999px;padding:8px 16px;margin-top:16px}
+@media (max-width:52rem){.aiwho{grid-template-columns:1fr}}
+.ans ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-weight:500;color:var(--ink)}
+.ans li::before{content:"・";color:var(--blue)}
+.file{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:10px 14px;justify-self:end}
+.file .ic{width:34px;height:40px;border-radius:6px;background:var(--blue);display:grid;place-items:center}
+.file .ic i{width:16px;height:3px;background:#fff;border-radius:2px;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
+.file b{display:block;color:var(--navy)} .file small{color:var(--muted)}
+.q{justify-self:end;background:var(--blue);color:#fff;font-weight:700;border-radius:18px 18px 4px 18px;padding:10px 16px}
+.a{background:#fff;border:2.5px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 18px;margin:0;list-style:none;display:grid;gap:4px;font-weight:500}
+.a li::before{content:"・";color:var(--blue)}
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .chat>*{opacity:0;translate:0 10px;transition:opacity .35s var(--out),translate .45s var(--spring);transition-delay:calc(var(--order) * 450ms)}
+  .chat[data-revealed]>*{opacity:1;translate:0 0}
+}
+.honest{font-size:.88rem;color:var(--muted);margin-top:16px}
+
+/* start */
+.ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ways span{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--navy);font-size:.92rem}
+
+/* destinations */
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.fig{background:var(--paper);border-radius:var(--r);padding:20px}
+.fig b{display:block;font:800 clamp(2rem,4vw,2.8rem)/1 "M PLUS Rounded 1c",sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.fig span{color:var(--muted);font-size:.9rem}
+.dtable{margin-top:16px;background:var(--paper);border-radius:var(--r);overflow-x:auto}
+.dtable table{width:100%;border-collapse:collapse;font-size:.95rem}
+.dtable th,.dtable td{padding:14px 18px;text-align:left;border-bottom:1px solid #E3EDF8}
+.dtable th{font-size:.8rem;color:var(--muted);font-weight:700}
+.dtable td:last-child,.dtable th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.dtable tr:last-child td{border-bottom:0}
+.dtable td:first-child{font-weight:700;color:var(--navy)}
+.dgrid{list-style:none;margin:clamp(24px,4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dgrid li{background:var(--paper);border-radius:var(--r);font-weight:700;color:var(--navy)}
+.dgrid li:not(.nas),.dgrid a{display:flex;align-items:center;gap:12px;padding:18px 20px}
+.dgrid a{color:inherit;text-decoration:none;transition:translate .25s var(--spring)}
+.dgrid a span{margin-left:auto;color:var(--blue)}
+.dgrid li.nas{outline:2px solid var(--blue);outline-offset:-2px}
+@media (hover:hover){.dgrid a:hover{translate:0 2px}}
+.dgrid svg,.dgrid img{width:28px;height:24px;color:var(--blue);flex:none;object-fit:contain}
+@media (max-width:52rem){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:34rem){.dgrid,.places{grid-template-columns:1fr}}
+.naslist{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.naslist li{background:var(--paper);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.naslist b{color:var(--navy);display:flex;align-items:center;gap:8px}
+.naslist .lg{width:20px;height:20px}
+.naslist span{font-size:.85rem;color:var(--blue);font-weight:700}
+@media (max-width:640px){.naslist{grid-template-columns:1fr}}
+.fine{font-size:.8rem;color:var(--muted);margin-top:10px}
+
+/* privacy */
+.priv{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 32px;margin-top:clamp(28px,4vw,44px)}
+.pv{display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-items:start}
+.pv .ic{width:52px;height:52px;border-radius:14px;background:var(--blue);grid-row:span 2;display:grid;place-items:center}
+.pv .ic svg{width:26px;height:26px}
+.pv h3{margin:4px 0 0;font-size:1.02rem;color:var(--navy)}
+.pv p{margin:0;color:var(--muted);font-size:.92rem}
+.pv.not .ic{background:#9AA8BC}
+
+/* faq */
+.faq{max-width:46rem;margin-top:clamp(24px,4vw,36px)}
+.faq details{border-bottom:1px solid #C9D9EC}
+.faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font-weight:700;color:var(--navy);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);translate:0 -70%;rotate:45deg;transition:rotate .25s var(--spring)}
+.faq details[open] summary::after{rotate:225deg;translate:0 -20%}
+.faq details p{margin:0 0 18px;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--out),content-visibility .3s allow-discrete}.faq details[open]::details-content{block-size:auto}}
+:root{interpolate-size:allow-keywords}
+
+/* close */
+.close{text-align:center}
+.close .wrap{padding-block:clamp(64px,9vw,120px)}
+.close h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.close .badge{margin-top:26px} .close .badge img{height:54px}
+.close .ill{width:min(320px,70%);margin:28px auto 0;display:block}
+footer{border-top:1px solid #C9D9EC;text-align:left}
+footer .wrap{display:grid;gap:10px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--muted)}
+footer .tm{font-size:.72rem;line-height:1.6}
+
+@media (max-width:52rem){
+  .split{grid-template-columns:1fr}
+  .split .ill{justify-self:center;max-width:340px}
+  .grid,.figs{grid-template-columns:1fr 1fr}
+  .priv{grid-template-columns:1fr}
+}
+@media (max-width:34rem){.grid{grid-template-columns:1fr}.figs{grid-template-columns:1fr}}
+
+.where{margin-top:auto;padding-top:10px;font-size:.78rem;color:var(--blue);font-weight:700}
+.tile p.where{color:var(--blue)}
+.start3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px);counter-reset:n}
+.st{background:var(--paper);border-radius:var(--r);padding:20px;counter-increment:n;display:grid;gap:6px;align-content:start}
+.st::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:800 1rem/30px "M PLUS Rounded 1c",sans-serif;text-align:center}
+.st h3{margin:6px 0 0;color:var(--navy);font-size:1.05rem}
+.st p{margin:0;color:var(--muted);font-size:.92rem}
+.howto{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.how{background:var(--paper);border-radius:16px;padding:14px 16px}
+.how h3{margin:0 0 6px;font-size:.98rem;color:var(--navy)}
+.how ol{margin:0;padding-left:1.2em;color:var(--muted);font-size:.86rem;line-height:1.7}
+.mdpair{display:flex;gap:8px;justify-self:end}
+.file.md .ic{background:#0C3B5E}
+@media (max-width:34rem){.start3,.howto{grid-template-columns:1fr}}
+
+/* flat line-drawn phones: same language as the cards and the illustrations */
+.phones{position:relative;height:clamp(420px,46vw,540px);justify-self:center;width:min(420px,100%)}
+.phone{position:absolute;width:56%;aspect-ratio:9/19.5;background:#fff;border:3px solid var(--line);border-radius:38px;padding:9px;box-shadow:6px 8px 0 var(--line)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:29px;display:block;border:1.5px solid #DCE6F2}
+.phone.a{left:0;top:0;rotate:-4deg}
+.phone.b{right:0;bottom:0;rotate:5deg}
+.tapmark{position:absolute;left:9%;top:19%;width:56px;height:56px;border-radius:50%;border:3px solid var(--blue);z-index:2}
+.tapmark::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--blue);opacity:.9}
+@media (prefers-reduced-motion:no-preference){
+  .phone{transition:rotate .5s var(--spring),translate .5s var(--spring)}
+  @media (hover:hover){.phones:hover .phone.a{rotate:-6deg;translate:-6px 0}.phones:hover .phone.b{rotate:7deg;translate:6px 0}}
+  .tapmark{animation:tap 2.4s var(--out) infinite}
+}
+@keyframes tap{0%{scale:.6;opacity:0}20%{scale:1;opacity:1}60%{scale:1.25;opacity:0}100%{opacity:0}}
+</style>
+<style>
+.trust{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+.trust li{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:var(--navy);background:var(--paper);border-radius:999px;padding:6px 12px}
+.trust svg{width:15px;height:15px;color:var(--blue)}
+.band{background:var(--navy);color:#fff}
+.band .eyebrow{color:#9CC8F5}.band .display .l1{color:#fff}.band .display .l2{color:#9CC8F5}.band .sub{color:#C9D6E8}
+.band .cmp{margin-top:clamp(28px,4vw,44px)}
+.band .tile{color:var(--navy)}
+.more{display:flex;justify-content:center;margin-top:28px}
+.more a{font-weight:700;color:var(--blue);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:10px 20px;text-decoration:none;box-shadow:0 4px 0 var(--line)}
+.howto{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;list-style:none;padding:0;margin:18px 0 22px;font-weight:700;color:var(--navy)}
+.howto li{display:inline-flex;align-items:center;gap:8px}
+.howto li+li::before{content:"›";color:var(--blue);margin-right:2px}
+.howto b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:.8rem}
+.ill.sm{max-width:300px}
+.pair svg{color:var(--navy);flex:none}
+</style>
 </head>
 <body>
-  <div class="nav-wrap">
-    <nav class="nav" aria-label="Hauptmenü">
-      <a class="wordmark" href="#top" aria-label="RecExport Start"><img class="appicon appicon--nav" src="../img/app-icon.png" alt="" width="28" height="28">RecExport</a>
-      <div class="nav__links">
-        <a class="nav__text" href="#how">So funktioniert’s</a>
-        <a class="nav__text" href="#questions">Fragen</a>
-        <a class="nav__text" href="#languages">Sprache</a>
-        <a data-pos="nav" class="badge badge--small" href="https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-de&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store" height="40" width="120"></a>
-      </div>
-    </nav>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="../img/app-icon.png" alt="">RecExport</a>
+  <a class="badge" data-pos="header" href="https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-de&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store"></a>
+</div></header>
+
+<main>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="display"><span class="l1">Meeting vorbei.</span><span class="l2">Feierabend.</span></h1>
+    <p class="lead">Aufnahme stoppen – und sie ist schon in <b>deinem <span class="nw">Google Drive</span>, Dropbox, OneDrive oder NAS</b>. Bei langen Meetings kann schon während der Aufnahme gesichert werden.</p>
+    <ul class="trust"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Kostenlos</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Kein Konto</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>Kein RecExport-Server dazwischen</li></ul>
+    <a class="badge" data-pos="hero" href="https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-de&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store"></a>
+    <p class="handoff" hidden>Eine App fürs iPhone<button class="copy" type="button">Link kopieren</button></p>
   </div>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <div class="island" aria-hidden="true"><span class="island__dot"></span><span class="island__wave"><i></i><i></i><i></i><i></i><i></i></span><span class="island__time">27:14</span></div>
-          <h1 id="hero-title"><span>Aufnehmen. Stoppen.</span> <span>Schon in deinem <span class="rotor" data-rotor><span data-rotor-text>Google Drive</span><span class="rotor__end">.</span></span></span></h1>
-          <p class="lead">Eine iPhone-App für Meetings. Jede Aufnahme landet automatisch in deiner eigenen Cloud.</p>
-          <div class="hero__actions">
-            <a data-pos="hero" class="badge" href="https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-de&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store" height="54" width="162"></a>
-            <p class="hero__terms">Kostenlos laden. Für iPhone mit iOS 17 oder neuer.</p>
-          </div>
-        </div>
-
-        <div class="hero__visual">
-          <div class="deck">
-          <figure class="deck__card app app--plain dest--gd" data-pos="0" data-slot="drive-1" data-kind="product" data-alt="Beispiel eines RecExport-Ordners in Google Drive">
-            <div class="app__band"><p class="app__name">Google Drive</p><p class="app__crumb"><span>Meine Ablage</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">drive.google.com</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">Name</th><th scope="col" class="when">Geändert</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1403_Wochenmeeting.m4a</span></td><td class="when">14:41</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_1405_Design-Review.m4a</span></td><td class="when">11. Nov.</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-10_0900_BWL_Woche-5.m4a</span></td><td class="when">10. Nov.</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_1630_Kundengespräch.m4a</span></td><td class="when">7. Nov.</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-06_1100_1on1.m4a</span></td><td class="when">6. Nov.</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_1500_Seminar.m4a</span></td><td class="when">5. Nov.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>Beispielordner. Jede Aufnahme heißt nach Datum, Uhrzeit und Titel.</figcaption>
-          </figure>
-          <figure class="deck__card app app--plain dest--db" data-pos="1" data-slot="drive-2" data-kind="product" data-alt="Beispiel eines RecExport-Ordners in Dropbox" aria-hidden="true">
-            <div class="app__band"><p class="app__name">Dropbox</p><p class="app__crumb"><span>Alle Dateien</span><span class="sep" aria-hidden="true">/</span><span>Apps</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">dropbox.com</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">Name</th><th scope="col" class="when">Geändert</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1530_Kickoff.m4a</span></td><td class="when">2026/11/12 15:41</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_1100_Interview.m4a</span></td><td class="when">2026/11/11 11:58</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-09_0900_Daily.m4a</span></td><td class="when">2026/11/09 9:13</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-08_1430_Jour-fixe.m4a</span></td><td class="when">2026/11/08 15:24</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_1000_Kundentermin.m4a</span></td><td class="when">2026/11/07 10:28</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_1600_Retro.m4a</span></td><td class="when">2026/11/05 16:50</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>Beispielordner. Jede Aufnahme heißt nach Datum, Uhrzeit und Titel.</figcaption>
-          </figure>
-          <figure class="deck__card app app--plain dest--od" data-pos="2" data-slot="drive-3" data-kind="product" data-alt="Beispiel eines RecExport-Ordners in OneDrive" aria-hidden="true">
-            <div class="app__band"><p class="app__name">OneDrive</p><p class="app__crumb"><span>Meine Dateien</span><span class="sep" aria-hidden="true">/</span><span>Apps</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">onedrive.live.com</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">Name</th><th scope="col" class="when">Geändert</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1400_Vorstand.m4a</span></td><td class="when">Gerade eben</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_1630_Vertrieb.m4a</span></td><td class="when">Gestern</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-08_1000_Schulung.m4a</span></td><td class="when">8. Nov.</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_1500_Budgetrunde.m4a</span></td><td class="when">7. Nov.</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-06_1000_All-Hands.m4a</span></td><td class="when">6. Nov.</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_1330_Bewerbung.m4a</span></td><td class="when">5. Nov.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>Beispielordner. Jede Aufnahme heißt nach Datum, Uhrzeit und Titel.</figcaption>
-          </figure>
-          <figure class="deck__card app app--plain dest--nas" data-pos="3" data-slot="drive-4" data-kind="product" data-alt="Beispiel eines RecExport-Ordners auf einem NAS" aria-hidden="true">
-            <div class="app__band"><p class="app__name">NAS</p><p class="app__crumb"><span>volume1</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">nas.local</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">Name</th><th scope="col" class="when">Änderungsdatum</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1900_Bandprobe.wav</span></td><td class="when">Heute 19:42</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_2000_Aufnahme_Take2.wav</span></td><td class="when">Gestern 21:05</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-08_0900_Feldnotiz.m4a</span></td><td class="when">2026/11/08 9:31</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_2100_Probe.wav</span></td><td class="when">2026/11/07 22:10</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-06_1900_Chor.m4a</span></td><td class="when">2026/11/06 19:58</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_0800_Sprachmemo.m4a</span></td><td class="when">2026/11/05 8:04</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>Beispielordner. Jede Aufnahme heißt nach Datum, Uhrzeit und Titel.</figcaption>
-          </figure>
-          </div>
-          <div class="sheet__tabs" role="group" aria-label="Angezeigter Speicherort" hidden>
-            <button type="button" class="tab" aria-pressed="true" data-dest="Google Drive">Google Drive</button>
-            <button type="button" class="tab" aria-pressed="false" data-dest="Dropbox">Dropbox</button>
-            <button type="button" class="tab" aria-pressed="false" data-dest="OneDrive">OneDrive</button>
-            <button type="button" class="tab" aria-pressed="false" data-dest="NAS">NAS</button>
-            <button type="button" class="tab tab--pause" data-pause data-pause-label="Pause" data-play="Abspielen" aria-pressed="false" hidden>Pause</button>
-          </div>
-        </div>
+  <div class="stage" data-scene>
+    <div class="island" aria-hidden="true"><span class="rec"></span><span class="wave"><i style="--order:0"></i><i style="--order:1"></i><i style="--order:2"></i><i style="--order:3"></i><i style="--order:4"></i><i style="--order:5"></i></span><time>32:07</time></div>
+    <div class="saved" aria-label="In der Cloud gesichert">
+      <span class="check"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+      <span class="t">In der Cloud gesichert</span>
+      <span class="s">Team-Meeting · 32 Min.</span>
+      <div class="ups">
+        <span class="up pill" style="--order:0"><img src="../img/logo-gdrive.png" alt="">Google Drive<i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i></span>
+        <span class="up pill" style="--order:1"><img src="../img/logo-dropbox.svg" alt="">Dropbox<i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i></span>
       </div>
-    </section>
-
-    <section class="compare" aria-labelledby="compare-title">
-      <div class="container">
-        <h2 id="compare-title">Aus sechs Schritten werden zwei.</h2>
-        <div class="compare__grid">
-          <div class="compare__col">
-            <h3>Sprachmemos, auf dem iPhone vorinstalliert</h3>
-            <ol class="steps">
-              <li>Aufnehmen</li>
-              <li>Stoppen</li>
-              <li>Datei umbenennen</li>
-              <li>Teilen tippen</li>
-              <li>Drive und Ordner wählen</li>
-              <li>Auf den Upload warten</li>
-            </ol>
-          </div>
-          <div class="compare__col compare__col--ours">
-            <h3><img class="appicon" src="../img/app-icon.png" alt="" width="40" height="40">RecExport</h3>
-            <ol class="steps">
-              <li>Aufnehmen</li>
-              <li>Stoppen</li>
-            </ol>
-            <p class="compare__note">Upload, Ordner und Dateiname passieren von selbst, auch wenn die App geschlossen ist.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chores" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <h2 id="how-title">Der Kleinkram rund ums Meeting, erledigt.</h2>
-        <table class="chores__table">
-          <caption class="visually-hidden">Lästige Aufgaben und was RecExport übernimmt</caption>
-          <thead>
-            <tr><th scope="col">Bisher lästig</th><th scope="col">Was RecExport macht</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Aufnahme vergessen</th><td>Eine Erinnerung vor jedem Kalendertermin.</td></tr>
-            <tr><th scope="row">Geräusche im Raum</th><td>Der Meeting-Modus dämpft Hintergrundgeräusche.</td></tr>
-            <tr><th scope="row">Datei benennen</th><td>Datum, Uhrzeit und Termintitel, später leicht zu finden.</td></tr>
-            <tr><th scope="row">Volles iPhone</th><td>Aufnahmen, die sicher in der Cloud sind, können automatisch vom iPhone gelöscht werden.</td></tr>
-            <tr><th scope="row">iPhone kaputt oder verloren</th><td>Deine Aufnahmen sind schon in deiner Cloud.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="uses" aria-labelledby="uses-title">
-      <div class="container">
-        <h2 id="uses-title">So wird es genutzt.</h2>
-        <ul class="uses__list">
-          <li>
-            <p class="uses__path"><span>Aufnahme</span><span class="uses__arrow" aria-hidden="true">→</span><span>Google Drive</span></p>
-            <h3>Jedes Meeting, bereit fürs Protokoll</h3>
-            <p>Eine Kalendererinnerung startet die Aufnahme, sie landet unter dem Terminnamen in Drive.</p>
-          </li>
-          <li>
-            <p class="uses__path"><span>Aufnahme</span><span class="uses__arrow" aria-hidden="true">→</span><span>Drive</span><span class="uses__arrow" aria-hidden="true">+</span><span>NAS zu Hause</span></p>
-            <h3>Cloud und NAS gleichzeitig</h3>
-            <p>Eine Aufnahme, automatisch an zwei Orten gespeichert.</p>
-          </li>
-          <li>
-            <p class="uses__path"><span>Aufnahme</span><span class="uses__arrow" aria-hidden="true">→</span><span>Cloud</span><span class="uses__arrow" aria-hidden="true">→</span><span>KI</span></p>
-            <h3>Dann weiter zur KI: Transkript und Zusammenfassung</h3>
-            <p>Manche geben die Aufnahmen aus ihrer Cloud an die KI, die sie ohnehin nutzen.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="where" aria-labelledby="where-title">
-      <div class="container">
-        <h2 id="where-title"><span>Deine Cloud,</span><span>nicht unsere.</span></h2>
-        <p class="where__lead">Wir speichern deine Aufnahmen nicht, und ein Konto bei uns brauchst du auch nicht.</p>
-        <dl class="figures">
-          <div><dt>Aufnahmen sind schon in der Cloud</dt><dd class="figure">8,000+</dd></div>
-          <div><dt>Stunden Meetings und Vorlesungen</dt><dd class="figure">3,000+</dd></div>
-          <div><dt>Länder, in denen es genutzt wird</dt><dd class="figure">65+</dd></div>
-        </dl>
-        <div class="where__grid">
-          <table class="facts">
-            <caption class="visually-hidden">Speicherorte und Zahl der gespeicherten Aufnahmen</caption>
-            <thead>
-              <tr><th scope="col">Speicherort</th><th scope="col">Anmeldung mit</th><th scope="col" class="num">Gespeichert</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Google Drive</th><td>Google-Konto</td><td class="num">6,000+</td></tr>
-              <tr><th scope="row">Dropbox</th><td>Dropbox-Konto</td><td class="num">800+</td></tr>
-              <tr><th scope="row">OneDrive</th><td>Microsoft-Konto</td><td class="num">600+</td></tr>
-              <tr><th scope="row">NAS oder eigener Server</th><td>WebDAV oder S3</td><td class="num">500+</td></tr>
-            </tbody>
-            <tfoot>
-              <tr><td colspan="3">Ungefähre Zahlen, Stand Dezember 2026. Die Aufteilung folgt den gewählten Speicherorten in anonymen Nutzungszahlen.</td></tr>
-            </tfoot>
-          </table>
-          <dl class="needs">
-            <div><dt>Konto bei uns</dt><dd>Keins</dd></div>
-            <div><dt>Voraussetzung</dt><dd>iPhone mit iOS 17 oder neuer</dd></div>
-            <div><dt>Preis</dt><dd>Kostenlos laden</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq" id="questions" aria-labelledby="faq-title">
-      <div class="container faq__grid">
-        <h2 id="faq-title">Fragen</h2>
-        <div class="faq__rows">
-          <details>
-            <summary>Werden meine Aufnahmen auf Servern von RecExport gespeichert?</summary>
-            <p>Nein. Die Dateien gehen direkt vom iPhone an den Speicherort, den du gewählt hast.</p>
-          </details>
-          <details>
-            <summary>Stoppt die Aufnahme, wenn ich das iPhone sperre?</summary>
-            <p>Nein. Sperr es und steck es in die Tasche.</p>
-          </details>
-          <details>
-            <summary>Kann ich ohne Empfang aufnehmen?</summary>
-            <p>Ja. Die Aufnahme bleibt auf dem iPhone und wird hochgeladen, sobald du wieder online bist.</p>
-          </details>
-          <details>
-            <summary>Kann ich den Ordner wählen?</summary>
-            <p>Ja. Bei Google Drive wählst du einen vorhandenen Ordner. Für andere Speicherorte legst du ihn in den Einstellungen fest.</p>
-          </details>
-          <details>
-            <summary>Kann ich ein Bluetooth- oder externes Mikrofon nutzen?</summary>
-            <p>Ja. Wähle in den Einstellungen unter Mikrofon das externe Mikrofon. Standard bleibt das iPhone-Mikrofon, es wechselt also nichts von selbst.</p>
-          </details>
-          <details>
-            <summary>Kann ich auf mein NAS oder Tailscale Taildrive speichern?</summary>
-            <p>Ja. Füge eine WebDAV-Adresse ein, etwa von Synology, Nextcloud oder Tailscale Taildrive, oder nutze S3-kompatiblen Speicher. HTTPS mit selbstsigniertem Zertifikat wird noch nicht unterstützt. Nutze ein Let’s-Encrypt-Zertifikat (in Synology DSM integriert), Taildrive oder http:// im Heimnetz.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="close" aria-labelledby="close-title">
-      <div class="container close__grid">
-        <div class="close__text">
-          <h2 id="close-title">Nimm das nächste Meeting auf.</h2>
-          <a data-pos="close" class="badge" href="https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-de&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store" height="54" width="162"></a>
-        </div>
-        <div class="phone phone--close" data-slot="standby" data-kind="product" data-alt="RecExport-Startbildschirm mit Aufnahmetaste und Google Drive als Speicherort"><img src="../img/standby-en.png" alt="RecExport-Startbildschirm mit Aufnahmetaste und Google Drive als Speicherort" width="603" height="1311"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="colophon">
-    <div class="container colophon__inner">
-      <p class="colophon__mark"><img class="appicon appicon--nav" src="../img/app-icon.png" alt="" width="28" height="28">RecExport</p>
-      <p>Entwickelt von einem unabhängigen Entwickler in Japan. Zur <a href="https://recexport.com/privacy.html">Datenschutzerklärung</a> und zum <a href="https://recexport.com/support.html">Support</a>.</p>
-      <nav class="langs" id="languages" aria-label="Language"><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li><li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="../de/" hreflang="de" lang="de" aria-current="page">Deutsch</a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li></ul></nav>
-      <p class="colophon__legal">© 2026 RecExport</p>
-      <p class="colophon__tm">Google Drive is a trademark of Google LLC. Dropbox is a trademark of Dropbox, Inc. Microsoft and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
     </div>
-  </footer>
+    <img class="ill" src="../img/ill-01b.webp" alt="Eine Person verlässt den Besprechungsraum">
+  </div>
+</div></section>
 
-  <script src="../freshdates.js?v=20261115c" defer></script>
-  <script src="../rotor.js?v=20261115c" defer></script>
-  <script src="../lang.js?v=20261214" defer></script>
-  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<section class="sec band"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">Woran RecExport glaubt</p>
+      <h2 class="display"><span class="l1">Lästiges</span><span class="l2">erledigt RecExport</span></h2>
+      <p class="sub">Datei öffnen, teilen, Ziel wählen, hochladen. Diese Arbeit nach dem Stopp übernimmt RecExport.</p>
+    </div>
+  </div>
+  <div class="cmp" data-reveal>
+    <div class="card">
+      <h3>Eine normale Aufnahme-App</h3>
+      <ol class="steps"><li style="--order:0">Aufnehmen</li><li style="--order:1">Stoppen</li><li style="--order:2">Datei öffnen</li><li style="--order:3">Teilen</li><li style="--order:4">Ziel wählen</li><li style="--order:5">Hochladen</li></ol>
+    </div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="card rx">
+      <h3>RecExport</h3>
+      <div class="big">
+        <div><span class="dot"><span></span></span>Aufnehmen</div>
+        <div><span class="dot stop"><span></span></span>Stoppen</div>
+      </div>
+      <p class="auto">Der Rest geht automatisch</p>
+    </div>
+  </div>
+  <div class="grid">
+        <article class="tile"><div class="frag"><div class="segf"><span class="rl"><i></i>Recording <b>34:12</b></span><span class="blk"><i><svg viewBox="0 0 24 18" fill="#fff"><path d="M6.5 17a5.5 5.5 0 0 1-.9-10.9A7 7 0 0 1 19 7.6 4.7 4.7 0 0 1 18.5 17z"/><path d="M8.8 11.4l2.2 2.1 4.4-4.4" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg viewBox="0 0 24 18" fill="#fff"><path d="M6.5 17a5.5 5.5 0 0 1-.9-10.9A7 7 0 0 1 19 7.6 4.7 4.7 0 0 1 18.5 17z"/><path d="M8.8 11.4l2.2 2.1 4.4-4.4" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg viewBox="0 0 24 18" fill="#fff"><path d="M6.5 17a5.5 5.5 0 0 1-.9-10.9A7 7 0 0 1 19 7.6 4.7 4.7 0 0 1 18.5 17z"/><path d="M8.8 11.4l2.2 2.1 4.4-4.4" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="go"></i></span></div></div>
+      <span class="new">Neu</span><h3>Schon während der Aufnahme hochladen</h3><p>Einschalten – und es ist gesichert, während du noch aufnimmst.</p><p class="where">Settings › Save while recording</p></article>
+        <article class="tile" data-reveal><div class="frag"><div class="store"><span class="lbl">iPhone-Speicher</span><span class="bar"><i class="rc"></i><i class="ot"></i></span><span class="lg"><i></i>Aufnahmen</span></div></div>
+      <h3>iPhone-Speicher freigeben</h3><p>Deine Dateien bleiben in der Cloud. Gesicherte Aufnahmen sofort, nach 1 Tag oder nach 7 Tagen vom iPhone entfernen. Die Cloud-Kopien bleiben.</p><p class="where">Settings › Auto-Cleanup</p></article>
+        <article class="tile"><div class="frag"><div class="memo2"><span class="pile"><i style="--k:0"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:3"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:4"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i></span><span class="arw" aria-hidden="true"></span><span class="tgt"><img src="../img/logo-gdrive.png" alt=""><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i></span></div></div>
+      <h3>Auch deine alten Sprachmemos</h3><p>In Sprachmemos oder Dateien auf Teilen tippen und RecExport wählen. Alles wird automatisch gesichert.</p><p class="where">Die Teilen-Taste in Sprachmemos</p></article>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">Woran RecExport glaubt</p>
+      <h2 class="display"><span class="l1">Kein Meeting</span><span class="l2">mehr vergessen</span></h2>
+      <p class="sub">Mit einer Taste aufnehmen, ohne die App zu öffnen.</p>
+      <ul class="places"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/></svg>Sperrbildschirm</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="16" cy="16" r="3"/></svg>Kontrollzentrum</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="12" height="20" rx="3"/><path d="M4 7v4"/></svg>Aktionstaste</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 9v0M12 13v0" stroke-width="3"/></svg>Auf Rückseite tippen</li></ul>
+    </div>
+    <div class="phones" aria-label="Der Aufnahme-Bildschirm von RecExport"><div class="phone b" style="right:22%"><img src="../img/scr-rec-en.jpg" alt="" loading="lazy"></div></div>
+  </div>
+  <div class="grid">
+        <article class="tile"><div class="frag lockf"><div class="ptop"><span class="isl"></span><div class="notif"><img src="../img/app-icon.png" alt=""><b>Dieses Meeting aufnehmen?</b><em>10:00</em><small>„Team-Meeting“ beginnt gleich. Aufnehmen?</small></div></div></div>
+      <h3>Aufnehmen nicht vergessen</h3><p>Eine Erinnerung vor dem Start. Direkt aus der Mitteilung aufnehmen.</p><p class="where">Settings › Calendar Integration</p></article>
+        <article class="tile"><div class="frag"><div class="fname">2026-12-18_093112_<b>Team-Meeting</b>.m4a</div></div>
+      <h3>Der Termin wird zum Dateinamen</h3><p>Später leicht zu finden. Ohne Tippen.</p><p class="where">Settings › Calendar Integration</p></article>
+        <article class="tile"><div class="frag"><div class="seg"><span>Standard</span><span class="on">Meeting</span><span>Solo</span></div></div>
+      <h3>Weniger Raumgeräusche</h3><p>Vor der Aufnahme „Meeting“ wählen. Klimaanlage und Papier werden leiser, Stimmen klarer.</p><p class="where">Die Taste oben im Aufnahme-Bildschirm</p></article>
+  </div>
+  <p class="more"><a href="features.html">Alle Funktionen ansehen →</a></p>
+</div></section>
+
+<section class="sec" id="dest"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">Woran RecExport glaubt</p>
+      <h2 class="display"><span class="l1">Deine Cloud,</span><span class="l2">deine KI</span></h2>
+      <p class="sub">Verbinde das Google-, Dropbox- oder Microsoft-Konto, das du schon hast. Deine Aufnahmen liegen in deiner Cloud – die KI, die du schon nutzt, kann sie direkt lesen.</p>
+    </div>
+    <img class="ill sm" src="../img/ill-05.webp" alt="Eine Person legt Aufnahmen in die eigene Schublade" loading="lazy">
+  </div>
+  <ul class="dgrid">
+    <li><img src="../img/logo-gdrive.png" alt="">Google Drive</li><li><img src="../img/logo-dropbox.svg" alt="">Dropbox</li><li><img src="../img/logo-onedrive.svg" alt="">OneDrive</li><li class="nas"><a href="nas.html"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Dein eigenes NAS<span aria-hidden="true">→</span></a></li>
+  </ul>
+  <div class="aiwho">
+    <div class="agent chat" data-reveal>
+        <div class="q" style="--order:0">Fass das gestrige Meeting in meinem Drive zusammen</div>
+        <div class="tool" style="--order:1"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>„Team-Meeting.m4a“ in Google Drive gelesen</div>
+        <div class="ans" style="--order:2"><span class="who"><img src="../img/ai-chatgpt.svg" alt="">ChatGPT</span><ul><li>Budget steht im Dezember</li><li>Plan A wird umgesetzt (Sam)</li><li>Nächstes Meeting: Freitag 15 Uhr</li></ul></div>
+      </div>
+    <ul class="people">
+      <li><img class="face" src="../img/av-02.webp" alt=""><span class="pair"><img src="../img/logo-gdrive.png" alt="">Google Drive<b>›</b><img src="../img/ai-gemini.svg" alt="">Gemini</span></li>
+      <li><img class="face" src="../img/av-04.webp" alt=""><span class="pair"><img src="../img/logo-onedrive.svg" alt="">OneDrive<b>›</b><img src="../img/ai-copilot.svg" alt="">Copilot</span></li>
+      <li><img class="face" src="../img/av-06.webp" alt=""><span class="pair"><svg viewBox="0 0 20 16" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Dein eigenes NAS<b>›</b>Lokales LLM</span></li>
+    </ul>
+  </div>
+  <div class="figs">
+    <div class="fig"><b>10,000+</b><span>Aufnahmen schon in der Cloud</span></div>
+    <div class="fig"><b>4,000+</b><span>Stunden Meetings und Vorlesungen</span></div>
+    <div class="fig"><b>65+</b><span>Länder</span></div>
+  </div>
+  <p class="fine">Stand Dezember 2026. Ungefähre Zahlen aus anonymen Nutzungsdaten.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="eyebrow">Woran RecExport glaubt</p>
+  <h2 class="display"><span class="l1">Deine Aufnahmen</span><span class="l2">bleiben deine</span></h2>
+  <div class="priv">
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></svg></span><h3>Kein Server dazwischen</h3><p>Aufnahmen gehen direkt vom iPhone an dein gewähltes Ziel.</p></div>
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></span><h3>Kein Konto</h3><p>Es gibt kein RecExport-Konto. Keine E-Mail nötig.</p></div>
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>Anmeldedaten bleiben auf dem iPhone</h3><p>Die Anmeldedaten deiner Cloud liegen im iPhone-Schlüsselbund.</p></div>
+    <div class="pv not"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 18h4V11H4zM10 18h4V6h-4zM16 18h4v-9h-4z"/></svg></span><h3>Nur anonyme Nutzungszahlen</h3><p>Welche Funktionen genutzt werden und ob Uploads klappen. Nie Audio, Dateinamen oder dein Name. <a href="../privacy.html">Datenschutz</a></p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="display"><span class="l1">Häufige Fragen</span></h2>
+  <div class="faq">
+    <details><summary>Kann RecExport transkribieren?</summary><p>RecExport transkribiert nicht. Deine Aufnahmen liegen in deiner Cloud – Transkripte und Zusammenfassungen machst du mit der KI, die du schon nutzt, z. B. ChatGPT oder Gemini. Dort muss man die Cloud manchmal erst verbinden.</p></details>
+    <details><summary>Kostet das etwas?</summary><p>Aufnehmen und das automatische Sichern in die Cloud sind kostenlos. Ein Konto brauchst du nicht.</p></details>
+    <details><summary>Werden Aufnahmen auf einem RecExport-Server gespeichert?</summary><p>Nein. Sie gehen direkt vom iPhone an dein gewähltes Ziel.</p></details>
+    <details><summary>Stoppt die Aufnahme, wenn ich das iPhone sperre?</summary><p>Nein. Sperren und in die Tasche stecken.</p></details>
+    <details><summary>Und wenn in einem langen Meeting etwas passiert?</summary><p>„Save while recording“ einschalten. Alle 10 Minuten geht der bisherige Teil in deine Cloud. Nach dem Stopp auch die ganze Datei.</p></details>
+  </div>
+  <p class="more"><a href="features.html#faq">Alle Fragen ansehen →</a></p>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2 class="display"><span class="l1">Probier es beim</span><span class="l2">nächsten Meeting</span></h2>
+  <ol class="howto"><li><b>1</b>Laden</li><li><b>2</b>Cloud verbinden</li><li><b>3</b>Aufnehmen</li></ol>
+  <a class="badge" data-pos="close" href="https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-de&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store"></a>
+  <p class="fine">Kostenlos · iPhone mit iOS 17 oder neuer</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <nav><a href="../privacy.html">Datenschutz</a><a href="../support.html">Support</a><span>Von einem unabhängigen Entwickler aus Japan</span></nav>
+  <span>© 2026 RecExport</span>
+  <p class="tm">Google Drive is a trademark of Google LLC. Dropbox is a trademark of Dropbox, Inc. Microsoft and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
+</div></footer>
+<script>
+// play the hero scene only while it is on screen
+const sc=document.querySelector('[data-scene]');
+if(sc){new IntersectionObserver(es=>{for(const e of es)sc.toggleAttribute('data-playing',e.isIntersecting)},{threshold:.2}).observe(sc)}
+// reveal once at 60% visibility
+const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.setAttribute('data-revealed','');ro.unobserve(e.target)}},{threshold:.6});
+document.querySelectorAll('[data-reveal]').forEach(el=>ro.observe(el));
+// on a computer, offer to copy the link to open it on the iPhone
+const ho=document.querySelector('.handoff');
+if(ho&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))){
+  ho.hidden=false;const b=ho.querySelector('.copy');
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&ct=lp-de-copy&mt=8');b.textContent='Kopiert';b.setAttribute('data-done','');setTimeout(()=>{b.textContent='Link kopieren';b.removeAttribute('data-done')},2000)}catch(e){}});
+}
+</script>
 <script>
 /* Web analytics: published site only, no cookies, nothing stored (memory persistence). ?internal=1 excludes this browser. */
 var rxInternal=false;try{var q=new URLSearchParams(location.search).get("internal");if(q==="1")localStorage.setItem("recexport_internal","1");if(q==="0")localStorage.removeItem("recexport_internal");rxInternal=localStorage.getItem("recexport_internal")==="1"||localStorage.getItem("csa_internal")==="1";}catch(e){}
-if(location.hostname==="tkys.github.io"&&!rxInternal){
+if((location.hostname==="recexport.com"||location.hostname==="tkys.github.io")&&!rxInternal){
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init("phc_thHnQspZdxSL3qbZ4nCTpVbqWRHFakg63WZkNjtsZ95G",{api_host:"https://us.i.posthog.com",persistence:"memory",person_profiles:"identified_only",autocapture:false,disable_session_recording:true,capture_pageview:true,capture_pageleave:true});
 posthog.register({site:"recexport-lp",site_lang:"de",site_page:"home"});

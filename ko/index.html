@@ -1,303 +1,547 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RecExport｜멈추면 이미 Drive에 들어 있는 녹음 앱</title>
-  <meta name="description" content="회의와 강의를 녹음하는 iPhone 앱. 녹음을 멈추면 파일은 이미 내 Google 드라이브, Dropbox, OneDrive에 들어 있어요.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@500;600&family=Noto+Serif+KR:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="alternate" hreflang="en" href="../">
-  <link rel="alternate" hreflang="ja" href="../ja/">
-  <link rel="alternate" hreflang="ko" href="../ko/">
-  <link rel="alternate" hreflang="zh-Hant" href="../zh-hant/">
-  <link rel="alternate" hreflang="de" href="../de/">
-  <link rel="alternate" hreflang="pt-BR" href="../pt-br/">
-  <link rel="alternate" hreflang="x-default" href="../">
-  <link rel="icon" href="../img/app-icon.png">
-  <link rel="apple-touch-icon" href="../img/app-icon.png">
-  <link rel="stylesheet" href="../site.css?v=20261115c">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "RecExport", "operatingSystem": "iOS", "applicationCategory": "ProductivityApplication", "description": "회의와 강의를 녹음하는 iPhone 앱. 녹음을 멈추면 파일은 이미 내 Google 드라이브, Dropbox, OneDrive에 들어 있어요.", "inLanguage": "ko", "url": "https://recexport.com/ko/", "downloadUrl": "https://apps.apple.com/app/id6761234228", "sameAs": "https://apps.apple.com/app/id6761234228", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "tkys", "url": "https://github.com/tkys"}, "softwareVersion": "1.8.7"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "ko", "mainEntity": [{"@type": "Question", "name": "녹음이 RecExport 서버에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 녹음은 iPhone에서 내가 고른 저장 위치로 바로 보내져요."}}, {"@type": "Question", "name": "녹음 중에 iPhone을 잠그면 멈추나요?", "acceptedAnswer": {"@type": "Answer", "text": "멈추지 않아요. 잠그고 주머니에 넣어도 괜찮아요."}}, {"@type": "Question", "name": "신호가 없는 곳에서도 녹음할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 녹음은 iPhone에 저장되고, 연결되면 자동으로 업로드돼요."}}, {"@type": "Question", "name": "저장할 폴더를 고를 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. Google 드라이브는 이미 있는 폴더 중에서 고를 수 있어요. 다른 저장 위치는 설정에서 정할 수 있어요."}}, {"@type": "Question", "name": "블루투스 같은 외부 마이크로 녹음할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 설정의 마이크에서 외부 마이크를 고르면 돼요. 기본은 iPhone 마이크라서 저절로 바뀌지 않아요."}}, {"@type": "Question", "name": "NAS나 Tailscale Taildrive에 저장할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. Synology, Nextcloud, Tailscale Taildrive 같은 WebDAV 주소를 붙여 넣으면 돼요. S3 호환 저장소도 쓸 수 있어요. 자체 서명 인증서를 쓰는 https는 아직 지원하지 않아요. Let’s Encrypt 인증서(Synology DSM에서 바로 받을 수 있어요)나 Taildrive, 또는 집 네트워크 안의 http://를 써 주세요."}}, {"@type": "Question", "name": "앱 화면이 한국어로 나오나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. iPhone의 언어가 한국어면 앱도 한국어로 표시돼요."}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RecExport — 녹음을 내 클라우드로 바로</title>
+<meta name="description" content="회의와 강의를 녹음하는 iPhone 앱. 녹음을 멈추면 Google 드라이브, Dropbox, OneDrive, NAS에 자동으로 백업됩니다.">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="alternate" hreflang="ja" href="../ja/">
+<link rel="alternate" hreflang="ko" href="../ko/">
+<link rel="alternate" hreflang="zh-Hant" href="../zh-hant/">
+<link rel="alternate" hreflang="de" href="../de/">
+<link rel="alternate" hreflang="pt-BR" href="../pt-br/">
+<link rel="alternate" hreflang="x-default" href="../">
+<link rel="icon" href="../img/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#D8EBFA; --sky-2:#EAF4FC; --paper:#FFFFFF;
+  --navy:#14284B; --blue:#1F6FD1; --ink:#22304A; --muted:#5A6A82;
+  --yellow:#F6B93B; --green:#34C759; --line:#14284B;
+  --r:22px;
+  font-family:"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+  color:var(--ink); background:var(--sky);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:72rem;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.display{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:800;letter-spacing:.01em;line-height:1.12;margin:0;word-break:auto-phrase;text-wrap:balance}
+.display .l1{color:var(--navy);display:block}
+.display .l2{color:var(--blue);display:block}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none;font-size:1.05rem}
+.brand img{width:32px;height:32px;border-radius:8px}
+.badge img{height:40px;display:block}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,56px);align-items:center;padding-block:clamp(28px,6vw,72px) 0}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.6rem)}
+.lead{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--ink);margin:1.4rem 0 1.8rem;max-width:30em}
+.lead b{color:var(--navy)}
+.nw{white-space:nowrap}
+.hero .badge img{height:52px}
+.stage{position:relative}
+.stage .ill{width:100%;display:block;border-radius:0 0 var(--r) var(--r)}
+.saved{position:absolute;left:4%;right:12%;top:-6%;background:var(--navy);color:#fff;border-radius:18px;padding:16px 20px;box-shadow:0 14px 30px rgba(20,40,75,.22);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+.check{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;grid-row:span 2}
+.check svg{width:16px;height:16px}
+.saved .t{font-weight:700;font-size:1.05rem;line-height:1.3}
+.saved .s{font-size:.85rem;opacity:.8;line-height:1.3}
+.ups{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.up{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--navy);border-radius:999px;padding:6px 8px 6px 10px;font-size:.82rem;font-weight:700}
+.up.pill{background:#fff;color:var(--navy);font-size:.82rem;font-weight:700;padding:6px 8px 6px 10px}
+.up img{width:20px;height:20px;object-fit:contain}
+.up i{width:18px;height:18px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.up i svg{width:10px;height:10px}
+.pill{font-size:.78rem;font-weight:500;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px 4px 8px;display:inline-flex;align-items:center;gap:6px}
+.pill i{width:14px;height:14px;border-radius:50%;background:var(--green);display:inline-grid;place-items:center}
+.pill i svg{width:8px;height:8px}
+
+/* compare */
+.compare{background:var(--sky)}
+.compare .wrap{padding-block:clamp(56px,8vw,104px)}
+.compare h2{font-size:clamp(2.2rem,5vw,3.6rem);text-align:center}
+.cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,3vw,32px);align-items:stretch;max-width:46rem;margin:clamp(28px,5vw,48px) auto 0}
+.card{background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r);padding:20px 22px 22px;box-shadow:0 6px 0 var(--line)}
+.card h3{margin:0 0 12px;font-size:.92rem;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:10px;font-size:1.02rem;color:var(--ink);position:relative}
+.steps li:nth-child(-n+2)::after{display:none}
+.steps li:nth-child(-n+2){font-weight:700;color:var(--navy)}
+.steps li::after{content:"";position:absolute;left:-3px;top:50%;width:28px;height:2.5px;border-radius:2px;background:#E0473E;rotate:-45deg}
+.steps li::before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #B7C2D4;display:grid;place-items:center;font-size:.75rem;color:#7E8AA0;text-decoration:none}
+.arrow{align-self:center;width:0;height:0;border-left:16px solid var(--navy);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.big{display:grid;gap:12px;align-content:start}
+.card.rx{display:flex;flex-direction:column}
+.card.rx .auto{margin-top:auto}
+.big div{display:flex;align-items:center;gap:12px;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:800;font-size:clamp(1.6rem,3.4vw,2.1rem);color:var(--navy)}
+.dot{width:40px;height:40px;border-radius:50%;border:3px solid #E0473E;display:grid;place-items:center;flex:none}
+.dot span{width:26px;height:26px;border-radius:50%;background:#E0473E}
+.dot.stop{border-color:var(--navy);border-radius:12px}
+.dot.stop span{width:16px;height:16px;border-radius:3px;background:var(--navy)}
+.auto{margin-top:6px;padding-top:12px;border-top:1.5px dashed #C9D6E8;font-weight:700;color:var(--blue)}
+.compare .ill{display:block;width:min(360px,80%);margin:clamp(32px,5vw,56px) auto 0}
+.note{text-align:center;color:var(--muted);font-size:.95rem;margin:18px auto 0;max-width:34em}
+
+footer{padding-block:28px;color:var(--muted);font-size:.8rem;text-align:center}
+
+@media (max-width:52rem){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{margin-top:48px}
+  .cmp{grid-template-columns:1fr}
+  .arrow{justify-self:center;border-left:12px solid transparent;border-right:12px solid transparent;border-top:16px solid var(--navy);border-bottom:0}
+}
+
+/* ---- interaction layer (Paco-style craft) ---- */
+:root{--spring:cubic-bezier(.3,1.4,.5,1);--out:cubic-bezier(.2,.9,.3,1)}
+.badge{display:inline-block;border-radius:10px;transition:scale .2s var(--spring)}
+.badge:active{scale:.97}
+@media (hover:hover){.badge:hover{scale:1.03}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:10px}
+
+/* recording island that "stops" and turns into the saved card */
+.island{position:absolute;left:50%;top:-4%;translate:-50% 0;background:#0B0F19;color:#fff;border-radius:999px;padding:8px 14px 8px 10px;display:flex;align-items:center;gap:10px;font:600 .9rem/1 "Noto Sans KR",system-ui;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:2}
+.island .rec{width:10px;height:10px;border-radius:50%;background:#FF453A}
+.island .wave{display:flex;gap:2px;align-items:center;height:14px}
+.island .wave i{width:3px;border-radius:2px;background:#FF8A80;height:40%}
+.island time{font-variant-numeric:tabular-nums;min-width:3.6em}
+.saved{z-index:3}
+.pill{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  [data-scene] .island{animation:island 7s var(--out) infinite}
+  [data-scene] .island .wave i{animation:wave .9s ease-in-out infinite;animation-delay:calc(var(--order) * -0.18s)}
+  [data-scene] .saved{animation:saved 7s var(--out) infinite}
+  [data-scene] .pill{animation:pill 7s var(--spring) infinite;animation-delay:calc(var(--order) * 0.12s)}
+  [data-scene] .check{animation:check 7s var(--spring) infinite}
+  [data-scene]:not([data-playing]) *{animation-play-state:paused!important}
+}
+@keyframes wave{0%,100%{height:30%}50%{height:100%}}
+@keyframes island{0%,38%{opacity:1;scale:1}44%{scale:.92}50%,96%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+@keyframes saved{0%,44%{opacity:0;translate:0 14px;scale:.96}54%,92%{opacity:1;translate:0 0;scale:1}98%,100%{opacity:0;translate:0 -6px}}
+@keyframes check{0%,50%{scale:0}58%,92%{scale:1}100%{scale:1}}
+@keyframes pill{0%,58%{opacity:0;translate:0 6px}66%,92%{opacity:1;translate:0 0}100%{opacity:0}}
+
+/* compare: strike the six steps one by one when seen */
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .steps li::after{scale:0 1;transition:scale .25s var(--out);transition-delay:calc(var(--order) * 160ms + 200ms)}
+  [data-revealed] .steps li::after{scale:1 1}
+  .card.rx{opacity:.0;translate:0 12px;scale:.98;transition:opacity .4s var(--out),translate .5s var(--spring),scale .5s var(--spring);transition-delay:1.3s}
+  [data-revealed] .card.rx{opacity:1;translate:0 0;scale:1}
+}
+@media (prefers-reduced-motion:reduce){.island{display:none}}
+.handoff{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.copy{font:inherit;font-weight:700;color:var(--blue);background:#fff;border:1.5px solid #BFD6EE;border-radius:999px;padding:5px 12px;cursor:pointer;transition:scale .2s var(--spring),background-color .15s}
+.copy:active{scale:.97}
+@media (hover:hover){.copy:hover{background:#F3F8FE}}
+.copy[data-done]{color:#1E8E3E;border-color:#BFE5C8}
+
+/* ---- sections ---- */
+.sec .wrap{padding-block:clamp(56px,8vw,104px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--blue);margin:0 0 10px}
+.eyebrow::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='3' fill='white'/%3E%3C/svg%3E") center/100% no-repeat}
+.sec h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.sub{color:var(--muted);margin:12px 0 0;font-size:1.02rem;max-width:34em}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:end}
+.split .ill{width:100%;display:block;max-width:440px;justify-self:end}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.tile{background:var(--paper);border-radius:var(--r);padding:16px 16px 20px;display:flex;flex-direction:column;gap:6px;transition:translate .25s var(--out),box-shadow .25s}
+@media (hover:hover){.tile:hover{translate:0 -3px;box-shadow:0 10px 24px rgba(20,40,75,.10)}}
+.frag{background:var(--sky-2);border-radius:14px;height:150px;display:grid;place-items:center;margin-bottom:10px;overflow:hidden;position:relative}
+.tile h3{margin:0;font-size:1.05rem;color:var(--navy)}
+.tile p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.6}
+.tile .new{align-self:flex-start;font-size:.7rem;font-weight:700;color:#fff;background:var(--blue);border-radius:999px;padding:2px 8px}
+/* fragments */
+.notif{background:#fff;border-radius:14px;padding:10px 12px;width:86%;box-shadow:0 4px 12px rgba(20,40,75,.08);display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"i t e" "i s s";gap:2px 10px;font-size:.78rem;align-items:center}
+.notif img{grid-area:i;width:28px;height:28px;border-radius:7px}
+.notif b{grid-area:t;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .notif small{grid-area:s;color:var(--muted)} .notif em{grid-area:e;font-style:normal;color:var(--muted);font-size:.7rem}
+.fname{font:600 .82rem/1.5 ui-monospace,"SF Mono",Menlo,monospace;color:var(--muted);background:#fff;border-radius:10px;padding:8px 12px;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.fname b{color:var(--navy)}
+.seg{display:flex;background:#fff;border-radius:10px;padding:3px;gap:2px;font-size:.78rem;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.seg span{padding:6px 10px;border-radius:8px;color:var(--muted)} .seg .on{background:var(--navy);color:#fff;font-weight:700}
+.frag.lockf{place-items:start center;background:linear-gradient(135deg,#F6C9A0,#B9A6E6)}
+.ptop{width:90%;height:170px;margin-top:16px;background:linear-gradient(160deg,#F3B98E,#A493DD);border:3px solid var(--line);border-bottom:0;border-radius:30px 30px 0 0;box-shadow:inset 0 0 0 3px #fff;padding:10px 10px;display:grid;justify-items:center;align-content:start;gap:12px}
+.ptop .isl{width:70px;height:18px;border-radius:999px;background:#0B0F19}
+.ptop .notif{width:100%;grid-template-areas:"i t e" "i s s";background:rgba(255,255,255,.92);border-radius:16px;padding:9px 11px}
+.ptop .notif small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.store{width:84%;display:grid;gap:8px}
+.store .lbl{font-size:.75rem;font-weight:700;color:var(--navy)}
+.store .bar{display:flex;height:16px;border-radius:5px;background:#fff;overflow:hidden;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.store .rc{background:#E0473E}
+.store .ot{width:22%;background:#B7C2D4}
+.store .lg{display:flex;align-items:center;gap:6px;font-size:.72rem;color:var(--muted)}
+.store .lg i{width:9px;height:9px;border-radius:3px;background:#E0473E}
+.store .rc{width:66%}
+@media (prefers-reduced-motion:no-preference){[data-revealed] .store .rc{animation:free 5s var(--out) infinite}}
+@keyframes free{0%,30%{width:66%}50%,85%{width:6%}100%{width:66%}}
+.memo2{display:flex;align-items:center;gap:18px}
+.pile{position:relative;width:70px;height:82px}
+.pile i{position:absolute;left:calc(var(--k)*3px);top:calc(var(--k)*-4px + 18px);width:60px;height:46px;background:#fff;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;color:#E0473E;rotate:calc((var(--k) - 2)*4deg)}
+.pile i svg{width:30px;height:15px}
+.arw{width:34px;height:3px;background:var(--blue);position:relative}
+.arw::after{content:"";position:absolute;right:-3px;top:50%;translate:0 -50%;border:7px solid transparent;border-left:10px solid var(--blue);border-right:0}
+.tgt{position:relative;width:64px;height:64px;background:#fff;border-radius:16px;display:grid;place-items:center;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.tgt img{width:38px;height:38px}
+.tgt i{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.tgt i svg{width:12px;height:12px}
+.places{list-style:none;margin:clamp(20px,3vw,32px) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:30rem}
+.places li{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:12px 14px;font-weight:700;color:var(--navy)}
+.places svg{width:22px;height:22px;color:var(--blue);flex:none}
+.segf{width:84%;background:#fff;border-radius:14px;padding:12px;display:grid;gap:10px;box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.segf .rl{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--navy)}
+.segf .rl i{width:8px;height:8px;border-radius:50%;background:#FF3B30}
+.segf .rl b{font-variant-numeric:tabular-nums}
+.blk{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.blk i{height:34px;border-radius:7px;background:var(--blue);display:grid;place-items:center}
+.blk i svg{width:20px;height:15px}
+.blk i.go{background:repeating-linear-gradient(-45deg,rgba(31,111,209,.55) 0 3px,rgba(31,111,209,.22) 3px 9px);background-size:12.7px 12.7px}
+@media (prefers-reduced-motion:no-preference){.blk i.go{animation:stripe 1.2s linear infinite}}
+@keyframes stripe{to{background-position:12.7px 0}}
+.parts{display:flex;gap:4px;align-items:flex-end}
+.parts i{width:26px;height:34px;border-radius:6px;background:#fff;border:1.5px solid #BFD6EE;display:grid;place-items:center;color:var(--green)}
+.parts i svg{width:12px;height:12px}
+.parts i.rec{border-color:#FF8A80;background:#FFF1F0}
+.space{text-align:center}
+.space b{display:block;font:800 1.9rem/1 "Jua","Noto Sans KR",sans-serif;color:var(--navy)}
+.space small{color:var(--muted);font-size:.75rem}
+.cloudok{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;font-size:.85rem;font-weight:700;color:var(--navy);box-shadow:0 4px 12px rgba(20,40,75,.08)}
+.cloudok i{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+.cloudok i svg{width:12px;height:12px}
+.wave2{display:flex;gap:3px;align-items:center;height:36px}
+.wave2 i{width:4px;border-radius:2px;background:var(--blue);opacity:.7}
+@media (prefers-reduced-motion:no-preference){.wave2 i{animation:wave 1.1s ease-in-out infinite;animation-delay:calc(var(--order) * -0.13s)}}
+
+/* AI */
+.chat{display:grid;gap:12px;max-width:26rem;margin-top:clamp(24px,4vw,40px)}
+.agent{background:#fff;border:2.5px solid var(--line);border-radius:var(--r);box-shadow:0 6px 0 var(--line);padding:18px}
+.tool{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);font-weight:500}
+.tool svg{width:16px;height:13px;color:var(--blue);flex:none}
+.ans{display:grid;gap:6px}
+.who{display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:var(--navy)}
+.who img{width:18px;height:18px}
+.aiwho{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:clamp(24px,4vw,40px)}
+.aiwho .chat{max-width:none;margin:0}
+.people{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.people li{display:flex;align-items:center;gap:14px;background:#fff;border-radius:var(--r);padding:10px 16px 10px 10px}
+.face{width:52px;height:52px;border-radius:50%;border:2.5px solid var(--line);flex:none}
+.pair{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);flex-wrap:wrap}
+.pair img{width:22px;height:22px;object-fit:contain}
+.pair b{color:var(--blue)}
+.pair.local{display:inline-flex;background:#fff;border-radius:999px;padding:8px 16px;margin-top:16px}
+@media (max-width:52rem){.aiwho{grid-template-columns:1fr}}
+.ans ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-weight:500;color:var(--ink)}
+.ans li::before{content:"• ";color:var(--blue)}
+.file{display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:10px 14px;justify-self:end}
+.file .ic{width:34px;height:40px;border-radius:6px;background:var(--blue);display:grid;place-items:center}
+.file .ic i{width:16px;height:3px;background:#fff;border-radius:2px;box-shadow:0 -6px 0 #fff,0 6px 0 #fff}
+.file b{display:block;color:var(--navy)} .file small{color:var(--muted)}
+.q{justify-self:end;background:var(--blue);color:#fff;font-weight:700;border-radius:18px 18px 4px 18px;padding:10px 16px}
+.a{background:#fff;border:2.5px solid var(--line);border-radius:18px 18px 18px 4px;padding:12px 18px;margin:0;list-style:none;display:grid;gap:4px;font-weight:500}
+.a li::before{content:"• ";color:var(--blue)}
+@media (prefers-reduced-motion:no-preference) and (scripting:enabled){
+  .chat>*{opacity:0;translate:0 10px;transition:opacity .35s var(--out),translate .45s var(--spring);transition-delay:calc(var(--order) * 450ms)}
+  .chat[data-revealed]>*{opacity:1;translate:0 0}
+}
+.honest{font-size:.88rem;color:var(--muted);margin-top:16px}
+
+/* start */
+.ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.ways span{background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;color:var(--navy);font-size:.92rem}
+
+/* destinations */
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px)}
+.fig{background:var(--paper);border-radius:var(--r);padding:20px}
+.fig b{display:block;font:800 clamp(2rem,4vw,2.8rem)/1 "Jua","Noto Sans KR",sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.fig span{color:var(--muted);font-size:.9rem}
+.dtable{margin-top:16px;background:var(--paper);border-radius:var(--r);overflow-x:auto}
+.dtable table{width:100%;border-collapse:collapse;font-size:.95rem}
+.dtable th,.dtable td{padding:14px 18px;text-align:left;border-bottom:1px solid #E3EDF8}
+.dtable th{font-size:.8rem;color:var(--muted);font-weight:700}
+.dtable td:last-child,.dtable th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.dtable tr:last-child td{border-bottom:0}
+.dtable td:first-child{font-weight:700;color:var(--navy)}
+.dgrid{list-style:none;margin:clamp(24px,4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dgrid li{background:var(--paper);border-radius:var(--r);font-weight:700;color:var(--navy)}
+.dgrid li:not(.nas),.dgrid a{display:flex;align-items:center;gap:12px;padding:18px 20px}
+.dgrid a{color:inherit;text-decoration:none;transition:translate .25s var(--spring)}
+.dgrid a span{margin-left:auto;color:var(--blue)}
+.dgrid li.nas{outline:2px solid var(--blue);outline-offset:-2px}
+@media (hover:hover){.dgrid a:hover{translate:0 2px}}
+.dgrid svg,.dgrid img{width:28px;height:24px;color:var(--blue);flex:none;object-fit:contain}
+@media (max-width:52rem){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:34rem){.dgrid,.places{grid-template-columns:1fr}}
+.naslist{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.naslist li{background:var(--paper);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+.naslist b{color:var(--navy);display:flex;align-items:center;gap:8px}
+.naslist .lg{width:20px;height:20px}
+.naslist span{font-size:.85rem;color:var(--blue);font-weight:700}
+@media (max-width:640px){.naslist{grid-template-columns:1fr}}
+.fine{font-size:.8rem;color:var(--muted);margin-top:10px}
+
+/* privacy */
+.priv{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 32px;margin-top:clamp(28px,4vw,44px)}
+.pv{display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-items:start}
+.pv .ic{width:52px;height:52px;border-radius:14px;background:var(--blue);grid-row:span 2;display:grid;place-items:center}
+.pv .ic svg{width:26px;height:26px}
+.pv h3{margin:4px 0 0;font-size:1.02rem;color:var(--navy)}
+.pv p{margin:0;color:var(--muted);font-size:.92rem}
+.pv.not .ic{background:#9AA8BC}
+
+/* faq */
+.faq{max-width:46rem;margin-top:clamp(24px,4vw,36px)}
+.faq details{border-bottom:1px solid #C9D9EC}
+.faq summary{list-style:none;cursor:pointer;padding:18px 36px 18px 0;font-weight:700;color:var(--navy);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);translate:0 -70%;rotate:45deg;transition:rotate .25s var(--spring)}
+.faq details[open] summary::after{rotate:225deg;translate:0 -20%}
+.faq details p{margin:0 0 18px;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.faq details::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--out),content-visibility .3s allow-discrete}.faq details[open]::details-content{block-size:auto}}
+:root{interpolate-size:allow-keywords}
+
+/* close */
+.close{text-align:center}
+.close .wrap{padding-block:clamp(64px,9vw,120px)}
+.close h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.close .badge{margin-top:26px} .close .badge img{height:54px}
+.close .ill{width:min(320px,70%);margin:28px auto 0;display:block}
+footer{border-top:1px solid #C9D9EC;text-align:left}
+footer .wrap{display:grid;gap:10px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--muted)}
+footer .tm{font-size:.72rem;line-height:1.6}
+
+@media (max-width:52rem){
+  .split{grid-template-columns:1fr}
+  .split .ill{justify-self:center;max-width:340px}
+  .grid,.figs{grid-template-columns:1fr 1fr}
+  .priv{grid-template-columns:1fr}
+}
+@media (max-width:34rem){.grid{grid-template-columns:1fr}.figs{grid-template-columns:1fr}}
+
+.where{margin-top:auto;padding-top:10px;font-size:.78rem;color:var(--blue);font-weight:700}
+.tile p.where{color:var(--blue)}
+.start3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(28px,4vw,44px);counter-reset:n}
+.st{background:var(--paper);border-radius:var(--r);padding:20px;counter-increment:n;display:grid;gap:6px;align-content:start}
+.st::before{content:counter(n);width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font:800 1rem/30px "Jua","Noto Sans KR",sans-serif;text-align:center}
+.st h3{margin:6px 0 0;color:var(--navy);font-size:1.05rem}
+.st p{margin:0;color:var(--muted);font-size:.92rem}
+.howto{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.how{background:var(--paper);border-radius:16px;padding:14px 16px}
+.how h3{margin:0 0 6px;font-size:.98rem;color:var(--navy)}
+.how ol{margin:0;padding-left:1.2em;color:var(--muted);font-size:.86rem;line-height:1.7}
+.mdpair{display:flex;gap:8px;justify-self:end}
+.file.md .ic{background:#0C3B5E}
+@media (max-width:34rem){.start3,.howto{grid-template-columns:1fr}}
+
+/* flat line-drawn phones: same language as the cards and the illustrations */
+.phones{position:relative;height:clamp(420px,46vw,540px);justify-self:center;width:min(420px,100%)}
+.phone{position:absolute;width:56%;aspect-ratio:9/19.5;background:#fff;border:3px solid var(--line);border-radius:38px;padding:9px;box-shadow:6px 8px 0 var(--line)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:29px;display:block;border:1.5px solid #DCE6F2}
+.phone.a{left:0;top:0;rotate:-4deg}
+.phone.b{right:0;bottom:0;rotate:5deg}
+.tapmark{position:absolute;left:9%;top:19%;width:56px;height:56px;border-radius:50%;border:3px solid var(--blue);z-index:2}
+.tapmark::after{content:"";position:absolute;inset:14px;border-radius:50%;background:var(--blue);opacity:.9}
+@media (prefers-reduced-motion:no-preference){
+  .phone{transition:rotate .5s var(--spring),translate .5s var(--spring)}
+  @media (hover:hover){.phones:hover .phone.a{rotate:-6deg;translate:-6px 0}.phones:hover .phone.b{rotate:7deg;translate:6px 0}}
+  .tapmark{animation:tap 2.4s var(--out) infinite}
+}
+@keyframes tap{0%{scale:.6;opacity:0}20%{scale:1;opacity:1}60%{scale:1.25;opacity:0}100%{opacity:0}}
+</style>
+<style>
+.trust{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}
+.trust li{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:var(--navy);background:var(--paper);border-radius:999px;padding:6px 12px}
+.trust svg{width:15px;height:15px;color:var(--blue)}
+.band{background:var(--navy);color:#fff}
+.band .eyebrow{color:#9CC8F5}.band .display .l1{color:#fff}.band .display .l2{color:#9CC8F5}.band .sub{color:#C9D6E8}
+.band .cmp{margin-top:clamp(28px,4vw,44px)}
+.band .tile{color:var(--navy)}
+.more{display:flex;justify-content:center;margin-top:28px}
+.more a{font-weight:700;color:var(--blue);background:var(--paper);border:2px solid var(--line);border-radius:999px;padding:10px 20px;text-decoration:none;box-shadow:0 4px 0 var(--line)}
+.howto{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;list-style:none;padding:0;margin:18px 0 22px;font-weight:700;color:var(--navy)}
+.howto li{display:inline-flex;align-items:center;gap:8px}
+.howto li+li::before{content:"›";color:var(--blue);margin-right:2px}
+.howto b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:.8rem}
+.ill.sm{max-width:300px}
+.pair svg{color:var(--navy);flex:none}
+</style>
 </head>
 <body>
-  <div class="nav-wrap">
-    <nav class="nav" aria-label="메인">
-      <a class="wordmark" href="#top" aria-label="RecExport 홈"><img class="appicon appicon--nav" src="../img/app-icon.png" alt="" width="28" height="28">RecExport</a>
-      <div class="nav__links">
-        <a class="nav__text" href="#how">사용 방법</a>
-        <a class="nav__text" href="#questions">자주 묻는 질문</a>
-        <a class="nav__text" href="#languages">언어</a>
-        <a data-pos="nav" class="badge badge--small" href="https://apps.apple.com/kr/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ko&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ko-kr" alt="App Store에서 다운로드" height="40" width="120"></a>
-      </div>
-    </nav>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="../img/app-icon.png" alt="">RecExport</a>
+  <a class="badge" data-pos="header" href="https://apps.apple.com/kr/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ko&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ko-kr" alt="App Store에서 다운로드"></a>
+</div></header>
+
+<main>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1 class="display"><span class="l1">회의가 끝나면</span><span class="l2">바로 퇴근</span></h1>
+    <p class="lead">녹음을 멈추면 이미 <b>내 <span class="nw">Google 드라이브</span>·Dropbox·OneDrive·NAS</b>에 있어요. 긴 회의라면 녹음하는 도중에도 백업할 수 있어요.</p>
+    <ul class="trust"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>무료</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>가입 없음</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>RecExport 서버를 거치지 않아요</li></ul>
+    <a class="badge" data-pos="hero" href="https://apps.apple.com/kr/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ko&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ko-kr" alt="App Store에서 다운로드"></a>
+    <p class="handoff" hidden>iPhone용 앱입니다<button class="copy" type="button">링크 복사</button></p>
   </div>
-
-  <main id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__grid">
-        <div class="hero__text">
-          <div class="island" aria-hidden="true"><span class="island__dot"></span><span class="island__wave"><i></i><i></i><i></i><i></i><i></i></span><span class="island__time">27:14</span></div>
-          <h1 id="hero-title"><span>녹음을 멈추면,</span><span>이미 <span class="rotor" data-rotor><span data-rotor-text>Drive</span></span>에</span><span>들어 있어요.</span></h1>
-          <p class="lead">회의를 녹음하는 iPhone 앱. 녹음은 내 클라우드로 자동으로 올라가요.</p>
-          <div class="hero__actions">
-            <a data-pos="hero" class="badge" href="https://apps.apple.com/kr/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ko&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ko-kr" alt="App Store에서 다운로드" height="54" width="162"></a>
-            <p class="hero__terms">무료로 다운로드할 수 있어요. iOS 17 이상의 iPhone에서 사용할 수 있어요.</p>
-          </div>
-        </div>
-
-        <div class="hero__visual">
-          <div class="deck">
-          <figure class="deck__card app app--plain dest--gd" data-pos="0" data-slot="drive-1" data-kind="product" data-alt="Google 드라이브의 RecExport 폴더 예시">
-            <div class="app__band"><p class="app__name">Google 드라이브</p><p class="app__crumb"><span>내 드라이브</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">drive.google.com</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">이름</th><th scope="col" class="when">수정한 날짜</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1403_주간회의.m4a</span></td><td class="when">14:41</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_1405_디자인리뷰.m4a</span></td><td class="when">11월 11일</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-10_0900_경영학_5주차.m4a</span></td><td class="when">11월 10일</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_1630_고객인터뷰.m4a</span></td><td class="when">11월 7일</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-06_1100_1on1.m4a</span></td><td class="when">11월 6일</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_1500_세미나.m4a</span></td><td class="when">11월 5일</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>예시 폴더. 녹음은 날짜·시간·이름으로 저장돼요.</figcaption>
-          </figure>
-          <figure class="deck__card app app--plain dest--db" data-pos="1" data-slot="drive-2" data-kind="product" data-alt="Dropbox의 RecExport 폴더 예시" aria-hidden="true">
-            <div class="app__band"><p class="app__name">Dropbox</p><p class="app__crumb"><span>모든 파일</span><span class="sep" aria-hidden="true">/</span><span>Apps</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">dropbox.com</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">이름</th><th scope="col" class="when">수정한 날짜</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1530_킥오프.m4a</span></td><td class="when">2026/11/12 15:41</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_1100_취재.m4a</span></td><td class="when">2026/11/11 11:58</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-09_0900_아침회의.m4a</span></td><td class="when">2026/11/09 9:13</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-08_1430_정기회의.m4a</span></td><td class="when">2026/11/08 15:24</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_1000_거래처미팅.m4a</span></td><td class="when">2026/11/07 10:28</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_1600_회고.m4a</span></td><td class="when">2026/11/05 16:50</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>예시 폴더. 녹음은 날짜·시간·이름으로 저장돼요.</figcaption>
-          </figure>
-          <figure class="deck__card app app--plain dest--od" data-pos="2" data-slot="drive-3" data-kind="product" data-alt="OneDrive의 RecExport 폴더 예시" aria-hidden="true">
-            <div class="app__band"><p class="app__name">OneDrive</p><p class="app__crumb"><span>내 파일</span><span class="sep" aria-hidden="true">/</span><span>Apps</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">onedrive.live.com</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">이름</th><th scope="col" class="when">수정한 날짜</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1400_임원회의.m4a</span></td><td class="when">방금 전</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_1630_영업회의.m4a</span></td><td class="when">어제</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-08_1000_연수.m4a</span></td><td class="when">11월 8일</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_1500_예산회의.m4a</span></td><td class="when">11월 7일</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-06_1000_전사회의.m4a</span></td><td class="when">11월 6일</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_1330_채용면접.m4a</span></td><td class="when">11월 5일</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>예시 폴더. 녹음은 날짜·시간·이름으로 저장돼요.</figcaption>
-          </figure>
-          <figure class="deck__card app app--plain dest--nas" data-pos="3" data-slot="drive-4" data-kind="product" data-alt="NAS의 RecExport 폴더 예시" aria-hidden="true">
-            <div class="app__band"><p class="app__name">NAS</p><p class="app__crumb"><span>volume1</span><span class="sep" aria-hidden="true">/</span><b>RecExport</b></p><span class="app__url">nas.local</span></div>
-            <div class="app__main">
-              <table class="files">
-                <thead><tr><th scope="col">이름</th><th scope="col" class="when">수정일</th></tr></thead>
-                <tbody>
-                  <tr class="is-new"><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-12_1900_밴드연습.wav</span></td><td class="when">오늘 19:42</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-11_2000_녹음_테이크2.wav</span></td><td class="when">어제 21:05</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-08_0900_현장메모.m4a</span></td><td class="when">2026/11/08 9:31</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-07_2100_리허설.wav</span></td><td class="when">2026/11/07 22:10</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-06_1900_합창.m4a</span></td><td class="when">2026/11/06 19:58</td></tr>
-                  <tr><td class="name"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="3"/><path d="M5 6v4M8 4v8M11 6.5v3"/></svg><span>2026-11-05_0800_음성메모.m4a</span></td><td class="when">2026/11/05 8:04</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <figcaption>예시 폴더. 녹음은 날짜·시간·이름으로 저장돼요.</figcaption>
-          </figure>
-          </div>
-          <div class="sheet__tabs" role="group" aria-label="표시할 저장 위치" hidden>
-            <button type="button" class="tab" aria-pressed="true" data-dest="Drive">Google 드라이브</button>
-            <button type="button" class="tab" aria-pressed="false" data-dest="Dropbox">Dropbox</button>
-            <button type="button" class="tab" aria-pressed="false" data-dest="OneDrive">OneDrive</button>
-            <button type="button" class="tab" aria-pressed="false" data-dest="NAS">NAS</button>
-            <button type="button" class="tab tab--pause" data-pause data-pause-label="일시정지" data-play="재생" aria-pressed="false" hidden>일시정지</button>
-          </div>
-        </div>
+  <div class="stage" data-scene>
+    <div class="island" aria-hidden="true"><span class="rec"></span><span class="wave"><i style="--order:0"></i><i style="--order:1"></i><i style="--order:2"></i><i style="--order:3"></i><i style="--order:4"></i><i style="--order:5"></i></span><time>32:07</time></div>
+    <div class="saved" aria-label="클라우드에 백업했어요">
+      <span class="check"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>
+      <span class="t">클라우드에 백업했어요</span>
+      <span class="s">주간 회의 · 32분</span>
+      <div class="ups">
+        <span class="up pill" style="--order:0"><img src="../img/logo-gdrive.png" alt="">Google 드라이브<i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i></span>
+        <span class="up pill" style="--order:1"><img src="../img/logo-dropbox.svg" alt="">Dropbox<i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i></span>
       </div>
-    </section>
-
-    <section class="compare" aria-labelledby="compare-title">
-      <div class="container">
-        <h2 id="compare-title">6단계가 2단계로.</h2>
-        <div class="compare__grid">
-          <div class="compare__col">
-            <h3>iPhone 기본 음성 메모</h3>
-            <ol class="steps">
-              <li>녹음</li>
-              <li>정지</li>
-              <li>파일 이름 바꾸기</li>
-              <li>공유 탭하기</li>
-              <li>드라이브와 폴더 고르기</li>
-              <li>업로드 기다리기</li>
-            </ol>
-          </div>
-          <div class="compare__col compare__col--ours">
-            <h3><img class="appicon" src="../img/app-icon.png" alt="" width="40" height="40">RecExport</h3>
-            <ol class="steps">
-              <li>녹음</li>
-              <li>정지</li>
-            </ol>
-            <p class="compare__note">업로드도, 폴더 정리도, 이름 붙이기도 자동이에요. 앱을 닫아도 계속 진행돼요.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="chores" id="how" aria-labelledby="how-title">
-      <div class="container">
-        <h2 id="how-title">회의 전후의 번거로움을 없애요.</h2>
-        <table class="chores__table">
-          <caption class="visually-hidden">번거로운 일과 RecExport가 하는 일</caption>
-          <thead>
-            <tr><th scope="col">지금까지의 번거로움</th><th scope="col">RecExport가 하는 일</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">녹음을 깜빡함</th><td>캘린더 일정 전에 알림이 와요.</td></tr>
-            <tr><th scope="row">회의실 소음</th><td>회의 모드가 주변 소음을 줄여요.</td></tr>
-            <tr><th scope="row">나중에 이름 붙이기</th><td>날짜·시간·일정 이름으로 저장돼서 나중에 찾기 쉬워요.</td></tr>
-            <tr><th scope="row">iPhone 저장 공간 부족</th><td>클라우드에 저장된 녹음은 기기에서 자동으로 지울 수 있어요.</td></tr>
-            <tr><th scope="row">iPhone 고장·분실</th><td>녹음은 이미 내 클라우드에 있어요.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="uses" aria-labelledby="uses-title">
-      <div class="container">
-        <h2 id="uses-title">이렇게 쓰이고 있어요.</h2>
-        <ul class="uses__list">
-          <li>
-            <p class="uses__path"><span>녹음 파일</span><span class="uses__arrow" aria-hidden="true">→</span><span>Google 드라이브</span></p>
-            <h3>회의마다, 회의록의 재료로</h3>
-            <p>캘린더 알림으로 녹음을 시작하고, 일정 이름 그대로 드라이브로.</p>
-          </li>
-          <li>
-            <p class="uses__path"><span>녹음 파일</span><span class="uses__arrow" aria-hidden="true">→</span><span>드라이브</span><span class="uses__arrow" aria-hidden="true">＋</span><span>집의 NAS</span></p>
-            <h3>클라우드와 NAS에 동시에</h3>
-            <p>녹음 하나를 두 곳에 자동으로 저장하고 있어요.</p>
-          </li>
-          <li>
-            <p class="uses__path"><span>녹음 파일</span><span class="uses__arrow" aria-hidden="true">→</span><span>클라우드</span><span class="uses__arrow" aria-hidden="true">→</span><span>AI</span></p>
-            <h3>그다음은 AI로 받아쓰기와 요약</h3>
-            <p>클라우드에 들어간 녹음을 자기가 쓰는 AI에 맡기는 사람도 있어요.</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="where" aria-labelledby="where-title">
-      <div class="container">
-        <h2 id="where-title"><span>녹음은</span><span>내 클라우드로 바로.</span></h2>
-        <p class="where__lead">녹음을 RecExport 서버에 두지 않아요. 계정 가입도 필요 없어요.</p>
-        <dl class="figures">
-          <div><dt>건의 녹음이 이미 클라우드에</dt><dd class="figure">8,000+</dd></div>
-          <div><dt>시간 분량의 회의와 강의</dt><dd class="figure">3,000+</dd></div>
-          <div><dt>개국 사람들이 쓰고 있어요</dt><dd class="figure">65+</dd></div>
-        </dl>
-        <div class="where__grid">
-          <table class="facts">
-            <caption class="visually-hidden">녹음 저장 위치와 저장된 건수</caption>
-            <thead>
-              <tr><th scope="col">저장 위치</th><th scope="col">로그인에 쓰는 계정</th><th scope="col" class="num">저장 건수</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Google 드라이브</th><td>Google 계정</td><td class="num">6,000+</td></tr>
-              <tr><th scope="row">Dropbox</th><td>Dropbox 계정</td><td class="num">800+</td></tr>
-              <tr><th scope="row">OneDrive</th><td>Microsoft 계정</td><td class="num">600+</td></tr>
-              <tr><th scope="row">NAS·내 서버</th><td>WebDAV 또는 S3</td><td class="num">500+</td></tr>
-            </tbody>
-            <tfoot>
-              <tr><td colspan="3">2026년 12월 기준 대략적인 숫자예요. 저장 위치별 내역은 익명 사용 통계의 비율로 계산했어요.</td></tr>
-            </tfoot>
-          </table>
-          <dl class="needs">
-            <div><dt>RecExport 계정</dt><dd>필요 없음</dd></div>
-            <div><dt>필요한 것</dt><dd>iOS 17 이상의 iPhone</dd></div>
-            <div><dt>가격</dt><dd>무료 다운로드</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-
-    <section class="faq" id="questions" aria-labelledby="faq-title">
-      <div class="container faq__grid">
-        <h2 id="faq-title">자주 묻는 질문</h2>
-        <div class="faq__rows">
-          <details>
-            <summary>녹음이 RecExport 서버에 저장되나요?</summary>
-            <p>아니요. 녹음은 iPhone에서 내가 고른 저장 위치로 바로 보내져요.</p>
-          </details>
-          <details>
-            <summary>녹음 중에 iPhone을 잠그면 멈추나요?</summary>
-            <p>멈추지 않아요. 잠그고 주머니에 넣어도 괜찮아요.</p>
-          </details>
-          <details>
-            <summary>신호가 없는 곳에서도 녹음할 수 있나요?</summary>
-            <p>네. 녹음은 iPhone에 저장되고, 연결되면 자동으로 업로드돼요.</p>
-          </details>
-          <details>
-            <summary>저장할 폴더를 고를 수 있나요?</summary>
-            <p>네. Google 드라이브는 이미 있는 폴더 중에서 고를 수 있어요. 다른 저장 위치는 설정에서 정할 수 있어요.</p>
-          </details>
-          <details>
-            <summary>블루투스 같은 외부 마이크로 녹음할 수 있나요?</summary>
-            <p>네. 설정의 마이크에서 외부 마이크를 고르면 돼요. 기본은 iPhone 마이크라서 저절로 바뀌지 않아요.</p>
-          </details>
-          <details>
-            <summary>NAS나 Tailscale Taildrive에 저장할 수 있나요?</summary>
-            <p>네. Synology, Nextcloud, Tailscale Taildrive 같은 WebDAV 주소를 붙여 넣으면 돼요. S3 호환 저장소도 쓸 수 있어요. 자체 서명 인증서를 쓰는 https는 아직 지원하지 않아요. Let’s Encrypt 인증서(Synology DSM에서 바로 받을 수 있어요)나 Taildrive, 또는 집 네트워크 안의 http://를 써 주세요.</p>
-          </details>
-          <details>
-            <summary>앱 화면이 한국어로 나오나요?</summary>
-            <p>네. iPhone의 언어가 한국어면 앱도 한국어로 표시돼요.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="close" aria-labelledby="close-title">
-      <div class="container close__grid">
-        <div class="close__text">
-          <h2 id="close-title">다음 회의부터 녹음해 보세요.</h2>
-          <a data-pos="close" class="badge" href="https://apps.apple.com/kr/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ko&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ko-kr" alt="App Store에서 다운로드" height="54" width="162"></a>
-        </div>
-        <div class="phone phone--close" data-slot="standby" data-kind="product" data-alt="녹음 버튼과 Google 드라이브 저장 위치가 보이는 RecExport 대기 화면"><img src="../img/standby-en.png" alt="녹음 버튼과 Google 드라이브 저장 위치가 보이는 RecExport 대기 화면" width="603" height="1311"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="colophon">
-    <div class="container colophon__inner">
-      <p class="colophon__mark"><img class="appicon appicon--nav" src="../img/app-icon.png" alt="" width="28" height="28">RecExport</p>
-      <p>일본의 1인 개발자가 만들고 있어요. <a href="https://recexport.com/privacy.html">개인정보 처리방침</a>과 <a href="https://recexport.com/support.html">지원</a>은 여기에서 볼 수 있어요.</p>
-      <nav class="langs" id="languages" aria-label="Language"><ul><li><a href="../" hreflang="en" lang="en">English</a></li><li><a href="../ja/" hreflang="ja" lang="ja">日本語</a></li><li><a href="../ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li><li><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li><li><a href="../pt-br/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></li></ul></nav>
-      <p class="colophon__legal">© 2026 RecExport</p>
-      <p class="colophon__tm">Google Drive is a trademark of Google LLC. Dropbox is a trademark of Dropbox, Inc. Microsoft and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
     </div>
-  </footer>
+    <img class="ill" src="../img/ill-01b.webp" alt="회의실을 나가는 사람">
+  </div>
+</div></section>
 
-  <script src="../freshdates.js?v=20261115c" defer></script>
-  <script src="../rotor.js?v=20261115c" defer></script>
-  <script src="../lang.js?v=20261214" defer></script>
-  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<section class="sec band"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">RecExport의 생각</p>
+      <h2 class="display"><span class="l1">번거로운 일은</span><span class="l2">RecExport가 할게요</span></h2>
+      <p class="sub">파일 열기, 공유, 저장 위치 선택, 업로드. 멈춘 뒤의 이 번거로움을 대신 해 드려요.</p>
+    </div>
+  </div>
+  <div class="cmp" data-reveal>
+    <div class="card">
+      <h3>일반 녹음 앱</h3>
+      <ol class="steps"><li style="--order:0">녹음</li><li style="--order:1">정지</li><li style="--order:2">파일 열기</li><li style="--order:3">공유</li><li style="--order:4">저장 위치 선택</li><li style="--order:5">업로드</li></ol>
+    </div>
+    <span class="arrow" aria-hidden="true"></span>
+    <div class="card rx">
+      <h3>RecExport</h3>
+      <div class="big">
+        <div><span class="dot"><span></span></span>녹음</div>
+        <div><span class="dot stop"><span></span></span>정지</div>
+      </div>
+      <p class="auto">나머지는 자동으로 저장</p>
+    </div>
+  </div>
+  <div class="grid">
+        <article class="tile"><div class="frag"><div class="segf"><span class="rl"><i></i>녹음 중 <b>34:12</b></span><span class="blk"><i><svg viewBox="0 0 24 18" fill="#fff"><path d="M6.5 17a5.5 5.5 0 0 1-.9-10.9A7 7 0 0 1 19 7.6 4.7 4.7 0 0 1 18.5 17z"/><path d="M8.8 11.4l2.2 2.1 4.4-4.4" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg viewBox="0 0 24 18" fill="#fff"><path d="M6.5 17a5.5 5.5 0 0 1-.9-10.9A7 7 0 0 1 19 7.6 4.7 4.7 0 0 1 18.5 17z"/><path d="M8.8 11.4l2.2 2.1 4.4-4.4" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i><svg viewBox="0 0 24 18" fill="#fff"><path d="M6.5 17a5.5 5.5 0 0 1-.9-10.9A7 7 0 0 1 19 7.6 4.7 4.7 0 0 1 18.5 17z"/><path d="M8.8 11.4l2.2 2.1 4.4-4.4" fill="none" stroke="#1F6FD1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><i class="go"></i></span></div></div>
+      <span class="new">새 기능</span><h3>녹음하면서 일정 간격마다 자동 전송</h3><p>켜 두면 녹음 도중에도 이미 백업돼요.</p><p class="where">설정 › 녹음하면서 저장</p></article>
+        <article class="tile" data-reveal><div class="frag"><div class="store"><span class="lbl">iPhone 저장 공간</span><span class="bar"><i class="rc"></i><i class="ot"></i></span><span class="lg"><i></i>녹음</span></div></div>
+      <h3>iPhone 저장 공간 확보</h3><p>클라우드에 있으니 가벼워져요. 백업된 녹음만 ‘바로’, ‘1일 후’, ‘7일 후’에 지울 수 있어요. 클라우드의 파일은 그대로예요.</p><p class="where">설정 › 자동 정리</p></article>
+        <article class="tile"><div class="frag"><div class="memo2"><span class="pile"><i style="--k:0"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:1"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:2"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:3"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i><i style="--k:4"><svg viewBox="0 0 24 12" fill="currentColor"><rect x="1" y="4" width="2" height="4" rx="1"/><rect x="5" y="2" width="2" height="8" rx="1"/><rect x="9" y="0" width="2" height="12" rx="1"/><rect x="13" y="3" width="2" height="6" rx="1"/><rect x="17" y="1" width="2" height="10" rx="1"/><rect x="21" y="4" width="2" height="4" rx="1"/></svg></i></span><span class="arw" aria-hidden="true"></span><span class="tgt"><img src="../img/logo-gdrive.png" alt=""><i><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></i></span></div></div>
+      <h3>지금까지의 음성 메모도 클라우드로</h3><p>음성 메모나 파일 앱에서 ‘공유’ › RecExport를 고르면 한꺼번에 자동 백업돼요.</p><p class="where">음성 메모의 공유 버튼</p></article>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">RecExport의 생각</p>
+      <h2 class="display"><span class="l1">그 회의 녹음,</span><span class="l2">놓치지 않아요</span></h2>
+      <p class="sub">앱을 열지 않고 버튼 하나로 녹음.</p>
+      <ul class="places"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/></svg>잠금 화면</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><circle cx="8" cy="16" r="3"/><circle cx="16" cy="16" r="3"/></svg>제어 센터</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="12" height="20" rx="3"/><path d="M4 7v4"/></svg>동작 버튼</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 9v0M12 13v0" stroke-width="3"/></svg>뒷면 탭</li></ul>
+    </div>
+    <div class="phones" aria-label="RecExport 녹음 화면"><div class="phone a" style="left:22%;rotate:-3deg"><img src="../img/scr-rec-en.jpg" alt="" loading="lazy"></div></div>
+  </div>
+  <div class="grid">
+        <article class="tile"><div class="frag lockf"><div class="ptop"><span class="isl"></span><div class="notif"><img src="../img/app-icon.png" alt=""><b>이 일정을 녹음할까요?</b><em>10:00</em><small>‘주간 회의’가 곧 시작돼요. 녹음할까요?</small></div></div></div>
+      <h3>회의 녹음을 잊지 않게</h3><p>시작 전에 알려줘요. 알림에서 바로 녹음을 시작할 수 있어요.</p><p class="where">설정 › 캘린더 연동</p></article>
+        <article class="tile"><div class="frag"><div class="fname">2026-12-18_093112_<b>주간회의</b>.m4a</div></div>
+      <h3>캘린더 일정 이름이 파일 이름이 돼요</h3><p>나중에 쉽게 찾아요. 이름을 입력할 필요가 없어요.</p><p class="where">설정 › 캘린더 연동</p></article>
+        <article class="tile"><div class="frag"><div class="seg"><span>표준</span><span class="on">회의</span><span>1인</span></div></div>
+      <h3>회의실 소음 줄이기</h3><p>녹음 전에 ‘회의’만 고르세요. 에어컨이나 종이 소리를 줄여 목소리가 잘 들려요.</p><p class="where">녹음 화면 위쪽 버튼</p></article>
+  </div>
+  <p class="more"><a href="features.html">모든 기능 보기 →</a></p>
+</div></section>
+
+<section class="sec" id="dest"><div class="wrap">
+  <div class="split">
+    <div>
+      <p class="eyebrow">RecExport의 생각</p>
+      <h2 class="display"><span class="l1">내 클라우드,</span><span class="l2">내 AI</span></h2>
+      <p class="sub">평소 쓰는 Google·Dropbox·Microsoft 계정으로 연결하면 끝. 녹음이 내 클라우드에 들어가니, 평소 쓰는 AI가 그대로 읽을 수 있어요.</p>
+    </div>
+    <img class="ill sm" src="../img/ill-05.webp" alt="내 서랍에 녹음을 넣는 사람" loading="lazy">
+  </div>
+  <ul class="dgrid">
+    <li><img src="../img/logo-gdrive.png" alt="">Google 드라이브</li><li><img src="../img/logo-dropbox.svg" alt="">Dropbox</li><li><img src="../img/logo-onedrive.svg" alt="">OneDrive</li><li class="nas"><a href="nas.html"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 NAS<span aria-hidden="true">→</span></a></li>
+  </ul>
+  <div class="aiwho">
+    <div class="agent chat" data-reveal>
+        <div class="q" style="--order:0">드라이브에 있는 어제 주간 회의, 요점 알려줘</div>
+        <div class="tool" style="--order:1"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Google 드라이브의 ‘주간 회의.m4a’를 읽었어요</div>
+        <div class="ans" style="--order:2"><span class="who"><img src="../img/ai-chatgpt.svg" alt="">ChatGPT</span><ul><li>예산은 12월에 확정</li><li>A안으로 진행 (김)</li><li>다음 회의는 금요일 오후 3시</li></ul></div>
+      </div>
+    <ul class="people">
+      <li><img class="face" src="../img/av-02.webp" alt=""><span class="pair"><img src="../img/logo-gdrive.png" alt="">Google 드라이브<b>›</b><img src="../img/ai-gemini.svg" alt="">Gemini</span></li>
+      <li><img class="face" src="../img/av-04.webp" alt=""><span class="pair"><img src="../img/logo-onedrive.svg" alt="">OneDrive<b>›</b><img src="../img/ai-copilot.svg" alt="">Copilot</span></li>
+      <li><img class="face" src="../img/av-06.webp" alt=""><span class="pair"><svg viewBox="0 0 20 16" width="20" height="16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 3.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 NAS<b>›</b>로컬 LLM</span></li>
+    </ul>
+  </div>
+  <div class="figs">
+    <div class="fig"><b>10,000+</b><span>건의 녹음이 이미 클라우드에</span></div>
+    <div class="fig"><b>4,000+</b><span>시간 분량의 회의와 강의</span></div>
+    <div class="fig"><b>65+</b><span>개국에서 사용</span></div>
+  </div>
+  <p class="fine">2026년 12월 기준. 익명 이용 집계에서 나온 대략적인 수입니다.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <p class="eyebrow">RecExport의 생각</p>
+  <h2 class="display"><span class="l1">녹음은</span><span class="l2">나의 것</span></h2>
+  <div class="priv">
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-8 6 6 0 0 1 11.5 1.5A3.5 3.5 0 0 1 17.5 18z"/></svg></span><h3>서버를 거치지 않아요</h3><p>녹음은 iPhone에서 고른 저장 위치로 바로 보내요.</p></div>
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M3 3l18 18"/></svg></span><h3>계정 가입 없음</h3><p>RecExport 계정은 없어요. 이메일도 필요 없어요.</p></div>
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>로그인 정보는 iPhone 안에</h3><p>클라우드 로그인 정보는 iPhone 키체인에 보관해요.</p></div>
+    <div class="pv not"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 18h4V11H4zM10 18h4V6h-4zM16 18h4v-9h-4z"/></svg></span><h3>사용 방식만 익명으로 집계</h3><p>어떤 기능을 썼는지와 전송 성공·실패만. 녹음 내용·파일 이름·이름은 보내지 않아요. <a href="../privacy.html">개인정보 처리방침</a></p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2 class="display"><span class="l1">자주 묻는 질문</span></h2>
+  <div class="faq">
+    <details><summary>문자 변환은 되나요?</summary><p>RecExport는 문자 변환을 하지 않아요. 녹음이 내 클라우드에 있으니, ChatGPT나 Gemini 등 평소 쓰는 AI로 문자 변환과 요약을 할 수 있어요. AI 쪽에서 클라우드를 연결하는 설정이 필요할 수 있어요.</p></details>
+    <details><summary>요금이 드나요?</summary><p>녹음과 클라우드 자동 백업은 무료예요. 계정 가입도 필요 없어요.</p></details>
+    <details><summary>녹음이 RecExport 서버에 저장되나요?</summary><p>아니요. iPhone에서 고른 저장 위치로 바로 보내요.</p></details>
+    <details><summary>iPhone을 잠그면 녹음이 멈추나요?</summary><p>멈추지 않아요. 잠그고 주머니에 넣어도 괜찮아요.</p></details>
+    <details><summary>긴 회의 도중에 무슨 일이 생기면?</summary><p>‘녹음하면서 저장’을 켜면 10분마다 그때까지의 녹음을 클라우드로 보내요. 끝나면 하나로 합친 파일도 보내요.</p></details>
+  </div>
+  <p class="more"><a href="features.html#faq">모든 질문 보기 →</a></p>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2 class="display"><span class="l1">다음 회의부터</span><span class="l2">녹음해 보세요</span></h2>
+  <ol class="howto"><li><b>1</b>다운로드</li><li><b>2</b>클라우드 연결</li><li><b>3</b>녹음만 하면 끝</li></ol>
+  <a class="badge" data-pos="close" href="https://apps.apple.com/kr/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ko&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ko-kr" alt="App Store에서 다운로드"></a>
+  <p class="fine">무료 다운로드 · iOS 17 이상 iPhone</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <nav><a href="../privacy.html">개인정보 처리방침</a><a href="../support.html">지원</a><span>일본의 개인 개발자가 만들고 있어요</span></nav>
+  <span>© 2026 RecExport</span>
+  <p class="tm">Google Drive is a trademark of Google LLC. Dropbox is a trademark of Dropbox, Inc. Microsoft and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
+</div></footer>
+<script>
+// play the hero scene only while it is on screen
+const sc=document.querySelector('[data-scene]');
+if(sc){new IntersectionObserver(es=>{for(const e of es)sc.toggleAttribute('data-playing',e.isIntersecting)},{threshold:.2}).observe(sc)}
+// reveal once at 60% visibility
+const ro=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.setAttribute('data-revealed','');ro.unobserve(e.target)}},{threshold:.6});
+document.querySelectorAll('[data-reveal]').forEach(el=>ro.observe(el));
+// on a computer, offer to copy the link to open it on the iPhone
+const ho=document.querySelector('.handoff');
+if(ho&&!/iPhone|iPad|iPod/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform))){
+  ho.hidden=false;const b=ho.querySelector('.copy');
+  b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('https://apps.apple.com/kr/app/apple-store/id6761234228?pt=128010919&ct=lp-ko-copy&mt=8');b.textContent='복사했어요';b.setAttribute('data-done','');setTimeout(()=>{b.textContent='링크 복사';b.removeAttribute('data-done')},2000)}catch(e){}});
+}
+</script>
 <script>
 /* Web analytics: published site only, no cookies, nothing stored (memory persistence). ?internal=1 excludes this browser. */
 var rxInternal=false;try{var q=new URLSearchParams(location.search).get("internal");if(q==="1")localStorage.setItem("recexport_internal","1");if(q==="0")localStorage.removeItem("recexport_internal");rxInternal=localStorage.getItem("recexport_internal")==="1"||localStorage.getItem("csa_internal")==="1";}catch(e){}
-if(location.hostname==="tkys.github.io"&&!rxInternal){
+if((location.hostname==="recexport.com"||location.hostname==="tkys.github.io")&&!rxInternal){
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 posthog.init("phc_thHnQspZdxSL3qbZ4nCTpVbqWRHFakg63WZkNjtsZ95G",{api_host:"https://us.i.posthog.com",persistence:"memory",person_profiles:"identified_only",autocapture:false,disable_session_recording:true,capture_pageview:true,capture_pageleave:true});
 posthog.register({site:"recexport-lp",site_lang:"ko",site_page:"home"});
