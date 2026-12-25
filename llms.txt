@@ -28,7 +28,7 @@
 
 - No account with RecExport. Files go directly from the iPhone to the storage you chose.
 - Anonymous usage counts only; no recordings, file names, folder names or calendar titles are collected.
-- Privacy policy: https://tkys.github.io/recexport-site/privacy.html
+- Privacy policy: https://recexport.com/privacy.html
 
 ## Usage (rounded down, December 2026)
 
@@ -38,10 +38,10 @@
 
 ## Pages
 
-- English: https://tkys.github.io/recexport-site/
-- 日本語: https://tkys.github.io/recexport-site/ja/
-- 한국어: https://tkys.github.io/recexport-site/ko/
-- 繁體中文: https://tkys.github.io/recexport-site/zh-hant/
-- Deutsch: https://tkys.github.io/recexport-site/de/
-- Português (Brasil): https://tkys.github.io/recexport-site/pt-br/
-- Support: https://tkys.github.io/recexport-site/support.html
+- English: https://recexport.com/
+- 日本語: https://recexport.com/ja/
+- 한국어: https://recexport.com/ko/
+- 繁體中文: https://recexport.com/zh-hant/
+- Deutsch: https://recexport.com/de/
+- Português (Brasil): https://recexport.com/pt-br/
+- Support: https://recexport.com/support.html
