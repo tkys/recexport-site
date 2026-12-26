@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>会社・チームで使う · RecExport — 録音を、あなたのクラウドへ</title>
+<meta name="description" content="iPhone の録音を、会社の Google ドライブ・OneDrive・社内の NAS へ直接保存。録音は RecExport のサーバーを通りません。">
+<link rel="icon" href="../img/app-icon.png">
+<link rel="canonical" href="https://recexport.com/ja/teams.html">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6761234228, affiliate-data=pt=128010919&ct=lp-ja-teams-banner">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RecExport">
+<meta property="og:title" content="会社・チームで使う · RecExport">
+<meta property="og:description" content="iPhone の録音を、会社の保管場所へ直接。録音は RecExport のサーバーを通りません。">
+<meta property="og:url" content="https://recexport.com/ja/teams.html">
+<meta property="og:image" content="https://recexport.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#D8EBFA; --sky-2:#EAF4FC; --paper:#FFFFFF;
+  --navy:#14284B; --blue:#1F6FD1; --ink:#22304A; --muted:#5A6A82;
+  --green:#34C759; --line:#14284B; --r:22px;
+  --spring:cubic-bezier(.3,1.4,.5,1);
+  font-family:"Noto Sans JP","Hiragino Sans",system-ui,sans-serif;
+  color:var(--ink); background:var(--sky);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:72rem;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.display{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;font-weight:800;letter-spacing:.01em;line-height:1.12;margin:0;word-break:auto-phrase;text-wrap:balance}
+.display .l1{color:var(--navy);display:block}
+.display .l2{color:var(--blue);display:block}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--sky) 88%,transparent);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none;font-size:1.05rem}
+.brand img{width:32px;height:32px;border-radius:8px}
+.badge{display:inline-block;border-radius:10px;transition:scale .2s var(--spring)}
+.badge img{height:40px;display:block}
+.badge:active{scale:.97}
+@media (hover:hover){.badge:hover{scale:1.03}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:10px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--blue);margin:0 0 10px}
+.eyebrow a{color:inherit}
+.sec .wrap{padding-block:clamp(48px,7vw,96px)}
+.sec h2{font-size:clamp(2rem,4.6vw,3.3rem)}
+.nw{white-space:nowrap}
+.sub{color:var(--muted);margin:14px 0 0;font-size:1.05rem;max-width:32em}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:end}
+.split .ill{width:100%;display:block;max-width:420px;justify-self:end}
+
+/* where it goes */
+.dest{list-style:none;margin:clamp(24px,4vw,36px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dest li{background:var(--paper);border-radius:16px;padding:14px 16px;display:grid;gap:2px}
+.dest b{display:flex;align-items:center;gap:8px;color:var(--navy)}
+.dest img,.dest svg{width:22px;height:22px;object-fit:contain;flex:none;color:var(--blue)}
+.dest span{font-size:.82rem;color:var(--muted)}
+
+/* path: phone -> company storage, nothing in between */
+.path{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;max-width:40rem;margin:clamp(28px,5vw,44px) auto 0;background:var(--paper);border:2.5px solid var(--line);border-radius:var(--r);box-shadow:0 6px 0 var(--line);padding:22px}
+.node{display:grid;justify-items:center;gap:6px;font-weight:700;color:var(--navy);font-size:.9rem;text-align:center}
+.node i{width:56px;height:56px;border-radius:16px;background:var(--sky-2);display:grid;place-items:center}
+.node svg{width:28px;height:28px;color:var(--blue)}
+.line{position:relative;height:3px;background:var(--blue);border-radius:2px}
+.line::after{content:"";position:absolute;right:-4px;top:50%;translate:0 -50%;border:8px solid transparent;border-left:12px solid var(--blue);border-right:0}
+.line small{position:absolute;left:50%;top:-30px;translate:-50% 0;white-space:nowrap;font-weight:700;color:var(--blue);font-size:.8rem}
+.line em{position:absolute;left:50%;top:18px;translate:-50% 0;white-space:nowrap;font-style:normal;font-size:.78rem;color:var(--muted);text-decoration:line-through;text-decoration-color:#E0473E;text-decoration-thickness:2px}
+
+/* points */
+.priv{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 32px;margin-top:clamp(28px,4vw,44px)}
+.pv{display:grid;grid-template-columns:48px 1fr;gap:2px 16px;align-items:start}
+.pv .ic{width:48px;height:48px;border-radius:14px;background:var(--blue);grid-row:span 2;display:grid;place-items:center}
+.pv .ic svg{width:24px;height:24px}
+.pv h3{margin:2px 0 0;font-size:1.02rem;color:var(--navy)}
+.pv p{margin:0;color:var(--muted);font-size:.92rem}
+
+/* interest */
+.band{background:var(--navy);color:#fff}
+.band .display .l1{color:#fff}.band .display .l2{color:#9CC8F5}.band .sub{color:#C9D6E8}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}
+.mail{display:inline-flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);background:#fff;border-radius:999px;padding:12px 22px;text-decoration:none;transition:scale .2s var(--spring)}
+.mail:active{scale:.97}
+.mail svg{width:20px;height:20px;color:var(--blue)}
+.addr{display:inline-flex;align-items:center;gap:8px;color:#C9D6E8;font-size:.9rem}
+.addr code{font:600 .92rem ui-monospace,"SF Mono",Menlo,monospace;color:#fff;user-select:all}
+.copy{font:inherit;font-weight:700;font-size:.82rem;color:#fff;background:transparent;border:1.5px solid #5D7598;border-radius:999px;padding:4px 12px;cursor:pointer}
+.copy[data-done]{border-color:var(--green);color:var(--green)}
+.wants{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.wants li{background:rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;font-size:.88rem;font-weight:500}
+
+.close{text-align:center}
+.close .wrap{padding-block:clamp(56px,8vw,104px)}
+.close h2{font-size:clamp(2rem,4.6vw,3.1rem)}
+.close .badge{margin-top:24px}.close .badge img{height:54px}
+.fine{font-size:.8rem;color:var(--muted);margin-top:10px}
+footer{border-top:1px solid #C9D9EC;padding-block:28px;color:var(--muted);font-size:.8rem}
+footer .wrap{display:grid;gap:10px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+footer a{color:var(--muted)}
+footer .tm{font-size:.72rem;line-height:1.6;margin:0}
+
+@media (max-width:52rem){
+  .split{grid-template-columns:1fr}
+  .split .ill{justify-self:center;max-width:320px}
+  .dest{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .priv{grid-template-columns:1fr}
+}
+@media (max-width:34rem){
+  .path{grid-template-columns:1fr;justify-items:center}
+  .line{width:3px;height:64px}
+  .line::after{right:auto;left:50%;top:auto;bottom:-4px;translate:-50% 0;border:8px solid transparent;border-top:12px solid var(--blue);border-bottom:0}
+  .line small{top:50%;left:16px;translate:0 -50%}
+  .line em{top:50%;left:auto;right:16px;translate:0 -50%}
+}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./"><img src="../img/app-icon.png" alt="">RecExport</a>
+  <a class="badge" data-pos="header" href="https://apps.apple.com/jp/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ja-teams&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Store からダウンロード"></a>
+</div></header>
+
+<main>
+<section class="sec"><div class="wrap">
+  <p class="eyebrow"><a href="./">← トップへ</a></p>
+  <div class="split">
+    <div>
+      <p class="eyebrow">会社・チームで使う</p>
+      <h1 class="display" style="font-size:clamp(2.4rem,5.6vw,4.2rem)"><span class="l1">録音は、会社の</span><span class="l2">保管場所へ直接</span></h1>
+      <p class="sub">iPhone で録った音声を、会社の Google ドライブや OneDrive、社内の NAS へそのまま送ります。途中で RecExport の<span class="nw">サーバーを通りません。</span></p>
+    </div>
+    <img class="ill" src="../img/ill-01b.webp" alt="iPhone で録音する人" loading="lazy">
+  </div>
+  <ul class="dest">
+    <li><b><img src="../img/logo-gdrive.png" alt="">Google ドライブ</b><span>Google Workspace</span></li>
+    <li><b><img src="../img/logo-onedrive.svg" alt="">OneDrive</b><span>Microsoft 365</span></li>
+    <li><b><img src="../img/nas.svg" alt="">社内の NAS</b><span>WebDAV</span></li>
+    <li><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>S3 互換</b><span>自社のストレージ</span></li>
+  </ul>
+
+  <div class="path" aria-label="iPhone から会社の保管場所へ直接送る">
+    <div class="node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></i>iPhone</div>
+    <div class="line"><small>直接</small><em>RecExport のサーバー</em></div>
+    <div class="node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></i>会社の保管場所</div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <h2 class="display"><span class="l1">録音を、</span><span class="l2">預からない</span></h2>
+  <div class="priv">
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg></span><h3>録音は手元と、会社の保管場所だけ</h3><p>RecExport に録音のサーバーはありません。中身も名前も、こちらには送られません。</p></div>
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18 14.5c2 .8 3.2 2.7 3.5 5.5"/></svg></span><h3>会社のアカウントでつなぐ</h3><p>Google Workspace・Microsoft 365 のアカウントで使えます。管理者の許可が要る組織もあります。</p></div>
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><h3>送ったあとは、端末から消せる</h3><p>保存が済んだ録音を、iPhone から自動で片付けます。</p></div>
+    <div class="pv"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><h3>計測は使った回数だけ</h3><p>録音の中身・ファイル名・フォルダ名・メールは送りません。<a href="privacy.html">プライバシーポリシー</a></p></div>
+  </div>
+</div></section>
+
+<section class="sec band"><div class="wrap">
+  <h2 class="display"><span class="l1">チームで、</span><span class="l2">まとめて使いたい</span></h2>
+  <p class="sub">まとめての導入を考えています。使いたい場面を、ひとこと聞かせてください。</p>
+  <ul class="wants"><li>設定の一括配布（MDM）</li><li>まとめての購入・請求書払い</li><li>端末で消せない録音</li><li>担当者ごとのファイル名</li></ul>
+  <div class="ask">
+    <a class="mail" data-pos="teams" href="mailto:support@recexport.com?subject=RecExport%20%E3%83%81%E3%83%BC%E3%83%A0%E3%81%A7%E3%81%AE%E5%88%A9%E7%94%A8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>メールで聞かせる</a>
+    <span class="addr"><code>support@recexport.com</code><button class="copy" type="button">コピー</button></span>
+  </div>
+</div></section>
+
+<section class="close"><div class="wrap">
+  <h2 class="display"><span class="l1">まずは、ひとりで</span><span class="l2">試してみる</span></h2>
+  <a class="badge" data-pos="close" href="https://apps.apple.com/jp/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-ja-teams&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Store からダウンロード"></a>
+  <p class="fine">無料でダウンロード・iOS 17 以降の iPhone</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <nav><a href="privacy.html">プライバシーポリシー</a><a href="support.html">サポート</a><span>日本の個人開発者が作っています</span></nav>
+  <span>© 2026 RecExport</span>
+  <p class="tm">Google Drive and Google Workspace are trademarks of Google LLC. Microsoft, Microsoft 365, and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
+</div></footer>
+<script>
+const cb=document.querySelector('.copy');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('support@recexport.com');cb.textContent='コピーしました';cb.setAttribute('data-done','');setTimeout(()=>{cb.textContent='コピー';cb.removeAttribute('data-done')},2000)}catch(e){getSelection().selectAllChildren(document.querySelector('.addr code'))}});
+</script>
+<script>
+/* Web analytics: published site only, no cookies, nothing stored (memory persistence). ?internal=1 excludes this browser. */
+var rxInternal=false;try{var q=new URLSearchParams(location.search).get("internal");if(q==="1")localStorage.setItem("recexport_internal","1");if(q==="0")localStorage.removeItem("recexport_internal");rxInternal=localStorage.getItem("recexport_internal")==="1"||localStorage.getItem("csa_internal")==="1";}catch(e){}
+if((location.hostname==="recexport.com"||location.hostname==="tkys.github.io")&&!rxInternal){
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_thHnQspZdxSL3qbZ4nCTpVbqWRHFakg63WZkNjtsZ95G",{api_host:"https://us.i.posthog.com",persistence:"memory",person_profiles:"identified_only",autocapture:false,disable_session_recording:true,capture_pageview:true,capture_pageleave:true});
+posthog.register({site:"recexport-lp",site_lang:"ja",site_page:"teams"});
+document.addEventListener("click",function(e){var a=e.target.closest("a.badge");if(a)posthog.capture("lp.app_store_clicked",{position:a.dataset.pos||""});var m=e.target.closest("a.mail,.copy");if(m)posthog.capture("lp.teams_contact_clicked",{action:m.classList.contains("copy")?"copy":"mail"});});
+}
+</script>
+</body>
+</html>
