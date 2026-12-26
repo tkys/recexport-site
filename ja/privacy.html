@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecExport - プライバシーポリシー</title>
+  <meta name="description" content="RecExport のプライバシーポリシー。録音は端末と、あなたが選んだクラウドの間だけでやりとりされます。集めるのは匿名の利用データだけです。">
+  <link rel="canonical" href="https://recexport.com/ja/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://recexport.com/privacy.html">
+  <link rel="alternate" hreflang="ja" href="https://recexport.com/ja/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://recexport.com/privacy.html">
+  <link rel="icon" href="../img/app-icon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px; color: #333; line-height: 1.6; }
+    h1 { font-size: 1.6em; border-bottom: 2px solid #007AFF; padding-bottom: 8px; }
+    h2 { font-size: 1.2em; margin-top: 1.5em; }
+    .updated { color: #666; font-size: 0.9em; }
+    .lang { text-align: right; font-size: 0.9em; margin: 0; } .lang a { color: #007AFF; }
+    .note { color: #666; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <p class="lang"><a href="../privacy.html" hreflang="en">English</a></p>
+  <h1>RecExport プライバシーポリシー</h1>
+  <p class="updated">最終更新日：2026年12月2日</p>
+
+  <h2>概要</h2>
+  <p>RecExport（以下「本アプリ」）は、tkysyskwdev が開発した録音アプリです。私たちはあなたのプライバシーを大切にします。このポリシーでは、本アプリがどのようなデータを集め、どう使うかを説明します。</p>
+
+  <h2>集めるデータ</h2>
+  <p><strong>録音：</strong>本アプリは端末のマイクで録音します。録音は端末の中に保存され、あなたが自分で設定して許可したクラウドサービスにだけアップロードされます。</p>
+  <p><strong>クラウドサービスの認証情報：</strong>保存先（Google ドライブ、OneDrive、Dropbox、S3 互換ストレージ、WebDAV、通知先）をつなぐと、認証トークンや秘密の値は端末の iOS キーチェーンに安全に保存されます。私たちはこれらの認証情報を見ることができません。</p>
+
+  <h2>集めないデータ</h2>
+  <ul>
+    <li>個人情報や広告 ID は集めません。</li>
+    <li>トラッキング技術は使いません。</li>
+    <li>広告やマーケティングのためにデータを第三者と共有しません。</li>
+    <li>音声を私たちのサーバーで処理しません。データはすべて、あなたの端末とあなたが選んだクラウドサービスの間で直接やりとりされます。</li>
+  </ul>
+
+  <h2>利用状況の計測</h2>
+  <p>機能の使われ方を知り、本アプリの信頼性を高めるために、<a href="https://posthog.com">PostHog</a> で匿名の集計用の利用データを集めています。送るのは匿名のイベントだけで、あなたを特定しません。PostHog は、自動収集・画面表示の記録・セッションの録画をすべて切った設定で使っています。</p>
+  <p><strong>集めるもの：</strong></p>
+  <ul>
+    <li>匿名の機能利用イベント（例：どの方法で録音を始めたか、初回の案内を終えたか、通知やカレンダーの設定を切り替えたか）</li>
+    <li>保存先ごとのアップロードの成否（成功か失敗か、「ネットワーク」「タイムアウト」などの大まかな失敗の種類）。録音の長さは正確な秒数ではなく「10〜60秒」のような幅で送ります</li>
+    <li>インストールした日（日付のみ）と本アプリのバージョン。普及の様子を知り、長く使っている方を支えるためです</li>
+    <li>国単位のおおよその場所。PostHog が IP アドレスから割り出します（IP アドレスそのものを私たちが保存することはありません）</li>
+    <li>端末の基本情報（iOS のバージョン、機種、本アプリのバージョン。自動で付きます）</li>
+  </ul>
+  <p><strong>集めないもの：</strong></p>
+  <ul>
+    <li>個人を特定できる情報（名前、メールアドレス、アカウント情報）</li>
+    <li>音声の中身、文字起こし、ファイル名</li>
+    <li>正確な録音の長さ（幅だけを送ります）</li>
+    <li>正確な位置</li>
+    <li>クラウドサービスの認証情報</li>
+  </ul>
+  <p>計測データは米国の PostHog で処理されます。送るのは匿名のイベントだけで、このデータから利用者のプロフィールを作ることはありません。詳しくは <a href="https://posthog.com/privacy">PostHog のプライバシーポリシー</a>をご覧ください。</p>
+
+  <h2>診断ファイル（任意）</h2>
+  <p>設定 › RecExport について からサポートに連絡するとき、メールに診断ファイルを添付することができます。自動で送られることはありません。あなたが自分で添付してメールを送ったときだけ共有されます。</p>
+  <p>このファイルに入るのは、本アプリのバージョンとビルド、iOS のバージョン、機種、言語、つないでいるクラウドサービスの種類（例：「Google ドライブ」）と数、アップロードの状態ごとの録音の数、待ち・再試行中のアップロードの数、最近アップロードに失敗したサービス、設定の要約、許可の状態（マイク、通知、カレンダー、ライブアクティビティ）、最近のログの種類（本文は含みません）、上で説明した計測イベントと照らし合わせるための匿名の計測 ID です。</p>
+  <p>録音の名前、ファイル名、フォルダ名やパス、URL、アカウント名やメールアドレス、カレンダーの予定のタイトル、音声は<strong>含みません</strong>。</p>
+
+  <h2>このウェブサイト</h2>
+  <p>このウェブサイトでも PostHog を使っています。目的はページの表示回数と App Store ボタンのタップ数を数えることだけで、どのページが本アプリを知るきっかけになっているかを知るためです。Cookie は使わず、端末には何も保存しません。匿名の ID はページを開いている間だけメモリに置かれ、閉じると消えます。自動収集やセッションの録画はありません。国単位の場所は、上と同じように IP アドレスから割り出します。</p>
+
+  <h2>外部のクラウドサービス</h2>
+  <p>録音をアップロードすると、データはあなたの端末から、あなたが選んだクラウドサービスへ直接送られます。各サービスにはそれぞれのプライバシーポリシーがあります。</p>
+  <ul>
+    <li><a href="https://policies.google.com/privacy?hl=ja">Google ドライブのプライバシーポリシー</a></li>
+    <li><a href="https://privacy.microsoft.com/ja-jp/privacystatement">Microsoft OneDrive のプライバシーに関する声明</a></li>
+    <li><a href="https://www.dropbox.com/privacy">Dropbox のプライバシーポリシー</a></li>
+  </ul>
+  <p>S3 互換ストレージや Webhook の送り先については、あなたが設定したサービスのプライバシーの扱いについて、あなたご自身の責任となります。</p>
+
+  <h2>許可</h2>
+  <p><strong>マイク：</strong>録音に必要です。iOS の設定からいつでも取り消せます。</p>
+  <p><strong>ネットワーク：</strong>設定したクラウドサービスへ録音をアップロードするために使います。</p>
+
+  <h2>データの安全</h2>
+  <p>認証トークンは、ハードウェアによる暗号化が効く iOS キーチェーンに保存されます。通信はすべて HTTPS/TLS で暗号化されます。本アプリは、iOS と通信の標準の仕組み以外に独自の暗号化は使っていません。</p>
+
+  <h2>子どものプライバシー</h2>
+  <p>本アプリは13歳未満の子どもを対象にしていません。子どもの情報を知りながら集めることはありません。</p>
+
+  <h2>このポリシーの変更</h2>
+  <p>このポリシーは変わることがあります。変えたときは、このページに新しい日付とともに載せます。</p>
+
+  <h2>お問い合わせ</h2>
+  <p>このプライバシーポリシーについてのご質問は、こちらへご連絡ください。<br>
+  <a href="mailto:support@recexport.com">support@recexport.com</a></p>
+  <p class="note">この日本語訳は参考のためのものです。英語版と内容が食い違う場合は、英語版が優先されます。</p>
+<script>
+/* Web analytics: published site only, no cookies, nothing stored (memory persistence). ?internal=1 excludes this browser. */
+var rxInternal=false;try{var q=new URLSearchParams(location.search).get("internal");if(q==="1")localStorage.setItem("recexport_internal","1");if(q==="0")localStorage.removeItem("recexport_internal");rxInternal=localStorage.getItem("recexport_internal")==="1"||localStorage.getItem("csa_internal")==="1";}catch(e){}
+if((location.hostname==="recexport.com"||location.hostname==="tkys.github.io")&&!rxInternal){
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init("phc_thHnQspZdxSL3qbZ4nCTpVbqWRHFakg63WZkNjtsZ95G",{api_host:"https://us.i.posthog.com",persistence:"memory",person_profiles:"identified_only",autocapture:false,disable_session_recording:true,capture_pageview:true,capture_pageleave:true});
+posthog.register({site:"recexport-lp",site_lang:"ja",site_page:"privacy"});
+document.addEventListener("click",function(e){var a=e.target.closest("a.badge");if(a)posthog.capture("lp.app_store_clicked",{position:a.dataset.pos||""});});
+}
+</script>
+</body>
+</html>
