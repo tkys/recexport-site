@@ -383,10 +383,25 @@ footer .tm{font-size:.72rem;line-height:1.6}
 .ill.sm{max-width:300px}
 .pair svg{color:var(--navy);flex:none}
 </style>
+<style>
+.langpick{position:relative;margin-left:auto;margin-right:14px}
+.langpick summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:500;color:var(--navy,#14284B);padding:8px 10px;border-radius:999px;min-height:44px}
+.langpick summary::-webkit-details-marker{display:none}
+.langpick summary svg{width:18px;height:18px}
+.langpick ul{position:absolute;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(20,40,75,.18);min-width:11rem;z-index:10}
+.langpick li a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink,#22304A);text-decoration:none;font-size:.95rem}
+.langpick li a[aria-current]{font-weight:700;color:var(--blue,#1F6FD1)}
+@media (hover:hover){.langpick li a:hover{background:#EEF4FB}}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:0 0 10px}
+.langs a{color:inherit}
+.langs a[aria-current]{font-weight:700}
+@media (max-width:30rem){.langpick{margin-right:4px}.langpick summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.langpick summary svg{width:22px;height:22px}}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="./"><img src="../img/app-icon.png" alt="">RecExport</a>
+  <details class="langpick"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Deutsch</span></summary><ul><li><a href="../nas.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../ja/nas.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/nas.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-hant/nas.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li><li><a href="../de/nas.html" hreflang="de" lang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="../pt-br/nas.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a></li></ul></details>
   <a class="badge" data-pos="header" href="https://apps.apple.com/de/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-de&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/de-de" alt="Laden im App Store"></a>
 </div></header>
 
@@ -426,6 +441,7 @@ footer .tm{font-size:.72rem;line-height:1.6}
 </main>
 
 <footer><div class="wrap">
+  <nav class="langs" aria-label="Language"><a href="../nas.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ja/nas.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../ko/nas.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../zh-hant/nas.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="../de/nas.html" hreflang="de" lang="de" data-lang="de" aria-current="true">Deutsch</a><a href="../pt-br/nas.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a></nav>
   <nav><a href="../privacy.html">Datenschutz</a><a href="../support.html">Support</a><span>Von einem unabhängigen Entwickler aus Japan</span></nav>
   <span>© 2026 RecExport</span>
   <p class="tm">Google Drive is a trademark of Google LLC. Dropbox is a trademark of Dropbox, Inc. Microsoft and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
@@ -453,6 +469,9 @@ posthog.init("phc_thHnQspZdxSL3qbZ4nCTpVbqWRHFakg63WZkNjtsZ95G",{api_host:"https
 posthog.register({site:"recexport-lp",site_lang:"de",site_page:"nas"});
 document.addEventListener("click",function(e){var a=e.target.closest("a.badge");if(a)posthog.capture("lp.app_store_clicked",{position:a.dataset.pos||""});});
 }
+</script>
+<script>
+document.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('recexport-lang',a.getAttribute('data-lang'));}catch(e){}});});
 </script>
 </body>
 </html>
