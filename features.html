@@ -411,10 +411,34 @@ a.tile-link:hover{translate:0 -3px}
 .ill.sm{max-width:300px}
 .pair svg{color:var(--navy);flex:none}
 </style>
+<style>
+.langpick{position:relative;margin-left:auto;margin-right:14px}
+.langpick summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:500;color:var(--navy,#14284B);padding:8px 10px;border-radius:999px;min-height:44px}
+.langpick summary::-webkit-details-marker{display:none}
+.langpick summary svg{width:18px;height:18px}
+.langpick ul{position:absolute;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(20,40,75,.18);min-width:11rem;z-index:10}
+.langpick li a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink,#22304A);text-decoration:none;font-size:.95rem}
+.langpick li a[aria-current]{font-weight:700;color:var(--blue,#1F6FD1)}
+@media (hover:hover){.langpick li a:hover{background:#EEF4FB}}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:0 0 10px}
+.langs a{color:inherit}
+.langs a[aria-current]{font-weight:700}
+@media (max-width:30rem){.langpick{margin-right:4px}.langpick summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.langpick summary svg{width:22px;height:22px}}
+</style>
+<script>
+/* English pages only: send a first-time visitor to their browser language. A language the visitor picked (stored on click) always wins, English included. */
+(function(){try{if(localStorage.getItem('recexport-lang'))return;}catch(e){return;}
+var m={ja:'ja',ko:'ko','zh-tw':'zh-hant','zh-hk':'zh-hant','zh-mo':'zh-hant','zh-hant':'zh-hant',de:'de',pt:'pt-br','pt-br':'pt-br'};
+var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
+for(var i=0;i<ls.length;i++){var l=String(ls[i]||'').toLowerCase();if(l.indexOf('en')===0)return;
+var k=m[l]||(l.indexOf('zh-hant')===0?'zh-hant':null)||m[l.split('-')[0]];
+if(k){location.replace('/'+k+location.pathname+location.search+location.hash);return;}}})();
+</script>
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="./"><img src="img/app-icon.png" alt="">RecExport</a>
+  <details class="langpick"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>English</span></summary><ul><li><a href="features.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="ja/features.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="ko/features.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="zh-hant/features.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a></li><li><a href="de/features.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="pt-br/features.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a></li></ul></details>
   <a class="badge" data-pos="header" href="https://apps.apple.com/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-en&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store"></a>
 </div></header>
 
@@ -460,7 +484,7 @@ a.tile-link:hover{translate:0 -3px}
     <details><summary>Are my recordings saved on RecExport servers?</summary><p>No. Recordings go from your iPhone straight to the place you choose.</p></details>
     <details><summary>If I lock my iPhone while recording, does it stop?</summary><p>No. You can lock it and put it in your pocket.</p></details>
     <details><summary>Can I record where there is no signal?</summary><p>Yes. The recording is saved on your iPhone, and it is backed up by itself when you connect.</p></details>
-    <details><summary>What if something goes wrong in a long meeting?</summary><p>Turn on “Save while recording”. Every 10 minutes, it sends the recording so far to your cloud. When you finish, it also sends one joined file.</p></details>
+    <details><summary>What if something goes wrong in a long meeting?</summary><p>Turn on “Save while recording”. While you record, it sends the recording so far to your cloud, bit by bit. When you finish, it can also send one joined file.</p></details>
     <details><summary>Can I choose the folder?</summary><p>Yes. For Google Drive, choose from the folders in your Drive. For other destinations, set it for each destination in Settings.</p></details>
     <details><summary>Can I record with an external mic, such as Bluetooth?</summary><p>Yes. Choose it in Settings › Microphone. Your iPhone microphone is used unless you choose another, so it does not switch by itself.</p></details>
     <details><summary>Can I save to a NAS with https and a self-signed certificate?</summary><p>Not yet. Please use a Let’s Encrypt certificate, Taildrive, or http:// inside your home network.</p></details>
@@ -475,6 +499,7 @@ a.tile-link:hover{translate:0 -3px}
 </main>
 
 <footer><div class="wrap">
+  <nav class="langs" aria-label="Language"><a href="features.html" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a><a href="ja/features.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="ko/features.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="zh-hant/features.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant">繁體中文</a><a href="de/features.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="pt-br/features.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a></nav>
   <nav><a href="privacy.html">Privacy Policy</a><a href="support.html">Support</a><span>Made by an independent developer in Japan</span></nav>
   <span>© 2026 RecExport</span>
   <p class="tm">Google Drive is a trademark of Google LLC. Dropbox is a trademark of Dropbox, Inc. Microsoft and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
@@ -502,6 +527,9 @@ posthog.init("phc_thHnQspZdxSL3qbZ4nCTpVbqWRHFakg63WZkNjtsZ95G",{api_host:"https
 posthog.register({site:"recexport-lp",site_lang:"en",site_page:"features"});
 document.addEventListener("click",function(e){var a=e.target.closest("a.badge");if(a)posthog.capture("lp.app_store_clicked",{position:a.dataset.pos||""});});
 }
+</script>
+<script>
+document.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('recexport-lang',a.getAttribute('data-lang'));}catch(e){}});});
 </script>
 </body>
 </html>

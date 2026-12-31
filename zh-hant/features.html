@@ -411,10 +411,25 @@ a.tile-link:hover{translate:0 -3px}
 .ill.sm{max-width:300px}
 .pair svg{color:var(--navy);flex:none}
 </style>
+<style>
+.langpick{position:relative;margin-left:auto;margin-right:14px}
+.langpick summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:500;color:var(--navy,#14284B);padding:8px 10px;border-radius:999px;min-height:44px}
+.langpick summary::-webkit-details-marker{display:none}
+.langpick summary svg{width:18px;height:18px}
+.langpick ul{position:absolute;right:0;top:calc(100% + 4px);margin:0;padding:6px;list-style:none;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(20,40,75,.18);min-width:11rem;z-index:10}
+.langpick li a{display:block;padding:10px 12px;border-radius:10px;color:var(--ink,#22304A);text-decoration:none;font-size:.95rem}
+.langpick li a[aria-current]{font-weight:700;color:var(--blue,#1F6FD1)}
+@media (hover:hover){.langpick li a:hover{background:#EEF4FB}}
+.langs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:0 0 10px}
+.langs a{color:inherit}
+.langs a[aria-current]{font-weight:700}
+@media (max-width:30rem){.langpick{margin-right:4px}.langpick summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.langpick summary svg{width:22px;height:22px}}
+</style>
 </head>
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="./"><img src="../img/app-icon.png" alt="">RecExport</a>
+  <details class="langpick"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>繁體中文</span></summary><ul><li><a href="../features.html" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="../ja/features.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="../ko/features.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="../zh-hant/features.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="../de/features.html" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="../pt-br/features.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a></li></ul></details>
   <a class="badge" data-pos="header" href="https://apps.apple.com/tw/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-zh-hant&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/zh-tw" alt="在 App Store 下載"></a>
 </div></header>
 
@@ -460,7 +475,7 @@ a.tile-link:hover{translate:0 -3px}
     <details><summary>錄音會存在 RecExport 的伺服器嗎？</summary><p>不會。錄音從 iPhone 直接送到你選擇的位置。</p></details>
     <details><summary>錄音時鎖定 iPhone，會停止嗎？</summary><p>不會。鎖定後放進口袋也沒問題。</p></details>
     <details><summary>沒有訊號的地方也能錄音嗎？</summary><p>可以。錄音會存在 iPhone，連上網路後自動備份。</p></details>
-    <details><summary>長時間會議途中出狀況怎麼辦？</summary><p>開啟「錄音時儲存」，每 10 分鐘就把目前為止的錄音送到雲端。結束後也會傳送合併成一個的檔案。</p></details>
+    <details><summary>長時間會議途中出狀況怎麼辦？</summary><p>開啟「錄音時儲存」，錄音途中，也會把目前為止的錄音一點一點送到雲端。結束後，也能傳送合併成一個的檔案。</p></details>
     <details><summary>可以選擇資料夾嗎？</summary><p>可以。Google 雲端硬碟可從雲端硬碟的資料夾中選擇。其他儲存位置可在設定中分別指定。</p></details>
     <details><summary>可以用藍牙等外接麥克風錄音嗎？</summary><p>可以。在設定的「麥克風」選擇外接麥克風。平常維持 iPhone 麥克風，不會自己切換。</p></details>
     <details><summary>可以用自簽憑證的 https 存到 NAS 嗎？</summary><p>目前還不支援。請改用 Let’s Encrypt 憑證、Taildrive，或家中網路的 http://。</p></details>
@@ -475,6 +490,7 @@ a.tile-link:hover{translate:0 -3px}
 </main>
 
 <footer><div class="wrap">
+  <nav class="langs" aria-label="Language"><a href="../features.html" hreflang="en" lang="en" data-lang="en">English</a><a href="../ja/features.html" hreflang="ja" lang="ja" data-lang="ja">日本語</a><a href="../ko/features.html" hreflang="ko" lang="ko" data-lang="ko">한국어</a><a href="../zh-hant/features.html" hreflang="zh-Hant" lang="zh-Hant" data-lang="zh-Hant" aria-current="true">繁體中文</a><a href="../de/features.html" hreflang="de" lang="de" data-lang="de">Deutsch</a><a href="../pt-br/features.html" hreflang="pt-BR" lang="pt-BR" data-lang="pt-BR">Português</a></nav>
   <nav><a href="../privacy.html">隱私權政策</a><a href="../support.html">支援</a><span>由日本的獨立開發者製作</span></nav>
   <span>© 2026 RecExport</span>
   <p class="tm">Google Drive is a trademark of Google LLC. Dropbox is a trademark of Dropbox, Inc. Microsoft and OneDrive are trademarks of the Microsoft group of companies. Apple, the Apple logo, iPhone, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. RecExport is an independent app and is not affiliated with or endorsed by these companies.</p>
@@ -502,6 +518,9 @@ posthog.init("phc_thHnQspZdxSL3qbZ4nCTpVbqWRHFakg63WZkNjtsZ95G",{api_host:"https
 posthog.register({site:"recexport-lp",site_lang:"zh-hant",site_page:"features"});
 document.addEventListener("click",function(e){var a=e.target.closest("a.badge");if(a)posthog.capture("lp.app_store_clicked",{position:a.dataset.pos||""});});
 }
+</script>
+<script>
+document.querySelectorAll('a[data-lang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('recexport-lang',a.getAttribute('data-lang'));}catch(e){}});});
 </script>
 </body>
 </html>
