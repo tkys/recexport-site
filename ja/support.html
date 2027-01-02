@@ -20,10 +20,13 @@
     a { color: #007AFF; }
     .lang { text-align: right; font-size: 0.9em; margin: 0; } .lang a { color: #007AFF; }
     .note { color: #666; font-size: 0.9em; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; } .top .lang { order: -1; }
+    .badge img { display: block; height: 40px; width: auto; }
+    .end { margin: 32px 0; }
   </style>
 </head>
 <body>
-  <p class="lang"><a href="../support.html" hreflang="en">English</a></p>
+  <div class="top"><p class="lang"><a href="../support.html" hreflang="en">English</a></p><a class="badge" data-pos="header" href="https://apps.apple.com/jp/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-support-ja&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Store からダウンロード"></a></div>
   <h1>RecExport サポート</h1>
 
   <h2>よくある質問</h2>
@@ -83,6 +86,11 @@
     <p>はい。録音が保存されたときに、Slack・Telegram・ntfy・Discord・自分の Webhook へ通知を送れます。サービスを選んでリンクを1つ貼るだけです。送るのは種類の情報だけです（音声や文字起こしは送りません）。</p>
   </div>
 
+  <div class="faq">
+    <strong>Q：料金はかかりますか？</strong>
+    <p>今は全機能を無料で使えます。有料の機能を始める前にアプリを入れた方は、そのあとに増える Pro 機能も、ずっと無料です。アカウント登録もいりません。</p>
+  </div>
+
   <h2>お問い合わせ</h2>
   <p>不具合の報告、機能のご要望、そのほかのご質問はこちらへ。</p>
   <p>メール：<a href="mailto:support@recexport.com">support@recexport.com</a></p>
@@ -94,6 +102,7 @@
     <li>録音にはマイクの許可が必要です</li>
     <li>クラウドへのアップロードにはインターネット接続が必要です</li>
   </ul>
+  <p class="end"><a class="badge" data-pos="close" href="https://apps.apple.com/jp/app/apple-store/id6761234228?pt=128010919&amp;ct=lp-support-ja&amp;mt=8"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp" alt="App Store からダウンロード"></a></p>
 <script>
 /* Web analytics: published site only, no cookies, nothing stored (memory persistence). ?internal=1 excludes this browser. */
 var rxInternal=false;try{var q=new URLSearchParams(location.search).get("internal");if(q==="1")localStorage.setItem("recexport_internal","1");if(q==="0")localStorage.removeItem("recexport_internal");rxInternal=localStorage.getItem("recexport_internal")==="1"||localStorage.getItem("csa_internal")==="1";}catch(e){}
